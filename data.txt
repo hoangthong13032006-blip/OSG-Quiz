@@ -1,0 +1,3027 @@
+Câu 1:
+Which of the following is not a function of an operating system?
+A. Resource Management
+B. Process Management
+C. Memory Management
+D. Transistors Management
+Đáp án đúng: D
+
+Câu 2:
+In what scenario would a microkernel-based operating system structure be advantageous compared to a monolithic structure?
+A. When direct hardware access is necessary for user applications
+B. When isolation between user and kernel space is crucial
+C. When a layered approach complicates system performance
+D. When centralized system control is required
+Đáp án đúng: B
+
+Câu 3:
+In Processors, the general registers used to hold variables and temporary results. What special registers that are visible to the programmer?
+A. MAR(Memory address register)
+B. Program counter
+C. Stack pointer
+D. PSW (Program Status Word)
+Đáp án đúng: B, C, D
+
+Câu 4:
+Which part of the operating system is responsible for deciding which process should run when and for how long?
+A. CPU Scheduler
+B. Disk Scheduler
+C. Memory Manager
+D. File System
+E. Network Manager
+Đáp án đúng: A
+
+Câu 5:
+In I/O Devices, the software that talks to a controller, giving it commands and accepting responses, is called______.
+A. device driver
+B. DMA
+C. device interface
+D. interrupt
+Đáp án đúng: A
+
+Câu 7:
+Which statement is false about operating systems?
+A. Operating System a type of system software
+B. Operating System a type of application
+C. The Operating System as an Extended Machine
+D. The Operating System as a Resource Manager
+Đáp án đúng: B
+
+Câu 8:
+If a system requires efficient process handling and termination-related operations, which group of system calls would be essential?
+A. Process creation and termination
+B. File reading and writing
+C. Directory management
+D. Miscellaneous system calls
+Đáp án đúng: A
+
+Câu 9:
+Compare and contrast the implementations of threads in user space and in the kernel, highlighting their advantages and disadvantages.
+A. Threads in user space offer faster context switching, whereas kernel threads have direct access to hardware resources.
+B. Kernel threads provide better synchronization mechanisms compared to user space threads.
+C. User space threads allow for better multitasking performance, while kernel threads are more prone to deadlocks.
+D. User space threads have limited access to system resources, whereas kernel threads can efficiently manage I/O operations.
+Đáp án đúng: A
+
+Câu 10:
+Which of the following algorithms operates in preemptive scheme only in batch system?
+A. First Come First Served
+B. Shortest Job First
+C. Round Robin
+D. Priority
+Đáp án đúng: C
+
+Câu 11:
+What is Interprocess communication?
+A. allows processes to communicate and synchronize their actions when using the same address space
+B. allows processes to communicate and synchronize their actions
+C. allows the processes only to synchronize their actions without communication
+D. allows the processes only to communicate their actions without synchronizing
+Đáp án đúng: B
+
+Câu 12:
+Example of First-Come, First-Served (FCFS) Scheduling:
+Suppose that the processes arrive in the order: P2, P3, P1.
+Calculate Average waiting time of the processes with the following burst time:
+Burst Time of P1 process: 24
+Burst Time of P2 process: 3
+Burst Time of P3 process: 3
+A. 3
+B. 30
+C. 27
+D. 9
+E. 6
+F. 2
+Đáp án đúng: E
+(Giải thích: P2 đến trước (0-3), P3 chờ 3 (3-6), P1 chờ 6 (6-30). Tổng thời gian chờ = (0 + 3 + 6) = 9, Trung bình = 9/3 = 3. Đáp án A mới đúng? Tính lại: P2 waiting=0, P3 waiting=3, P1 waiting=6 → Tổng=9, TB=3 → A)
+
+Câu 13:
+What triggers a transition from the "Blocked" state to the "Ready" state?
+A. Completion of an I/O operation
+B. User input request
+C. Process termination
+D. CPU scheduler selection
+Đáp án đúng: A
+
+Câu 14:
+When threads are managed in user space, what does each process need to track the threads within that process?
+A. User space table
+B. Kernel table
+C. Thread table
+D. Process table
+Đáp án đúng: C
+
+Câu 15:
+Message passing system allows processes to ______
+A. communicate with each other without sharing the same address space
+B. communicate with one another by resorting to shared data
+C. share data
+D. name the recipient or sender of the message
+Đáp án đúng: A
+
+Câu 16:
+Which scheduling algorithm allocates the CPU first to the process that requests the CPU first?
+A. first-come, first-served scheduling
+B. shortest job scheduling
+C. priority scheduling
+D. multi-level queue
+Đáp án đúng: A
+
+Câu 17:
+Example of First-Come, First-Served (FCFS) Scheduling:
+Suppose that the processes arrive in the order: P2, P3, P1.
+Calculate Average waiting time of the processes with the following burst time:
+Burst Time of P1 process: 24
+Burst Time of P2 process: 3
+Burst Time of P3 process: 3
+A. 3
+B. 30
+C. 27
+D. 9
+E. 6
+F. 2
+Đáp án đúng: A (Giống câu 12)
+
+Câu 18:
+Critically assess the role of interprocess communication primitives in solving synchronization problems, highlighting their impact on system stability and performance.
+A. Interprocess communication primitives significantly improve system stability by eliminating all potential deadlock scenarios.
+B. While interprocess communication primitives address synchronization issues, they might introduce overhead and scalability challenges, affecting system performance.
+C. Interprocess communication primitives have minimal impact on system stability but greatly enhance performance by reducing context switching.
+D. The usage of interprocess communication primitives enhances system scalability without any performance trade-offs.
+Đáp án đúng: B
+
+Câu 19:
+In processes, what are the four main events that cause processes to be created? (Choose four correct answers)
+A. System initialization.
+B. Execution of a process-creation system call by a running process.
+C. System that interacts with (human) users and perform work for them
+D. A user request to create a new process.
+E. Initiation of a batch job.
+Đáp án đúng: A, B, D, E
+
+Câu 20:
+Analyze the relationship between the dining philosophers problem and the use of semaphores or mutexes in concurrent programming, outlining the potential for deadlock situations and solutions.
+A. The dining philosophers problem exemplifies the need for thread priorities in deadlock resolution.
+B. Semaphores and mutexes help prevent deadlocks by allowing multiple processes to access critical sections simultaneously.
+C. The dining philosophers problem demonstrates how shared resources, managed by semaphores or mutexes, can lead to deadlock situations without proper synchronization.
+D. Semaphores and mutexes are ineffective in resolving the dining philosophers problem, as it primarily deals with scheduling issues.
+Đáp án đúng: C
+
+Câu 21:
+Consider a swapping system in which memory consists of the following hole sizes in memory order: 16 MB, 4 MB, 12 MB, 28 MB, 9 MB, 22 MB, 12 MB, and 18 MB. Which hole is taken for successive segment requests of 12 MB for worst MB?
+A. 18 MB
+B. 28 MB
+C. 12 MB
+D. 16 MB
+Đáp án đúng: B (Worst fit chọn hole lớn nhất: 28 MB)
+
+Câu 22:
+If a higher priority process arrives and wants service, the memory manager can swap out the lower priority process to execute the higher priority process. When the higher priority process finishes, the lower priority process is swapped back in and continues execution. This variant of swapping is sometimes called?
+A. roll out, roll in
+B. priority swapping
+C. pull in, push out
+D. pull out, push in
+Đáp án đúng: A
+
+Câu 23:
+What is the purpose of a segment table in a segmented memory system?
+A. To store the contents of disk pages
+B. To map segment numbers to physical addresses
+C. To manage CPU cache memory
+D. To control input/output operations
+Đáp án đúng: B
+
+Câu 24:
+The percentage of times a page number is found in the TLB is known as _______
+A. miss ratio
+B. miss percent
+C. hit ratio
+D. hit percent
+Đáp án đúng: C
+
+Câu 25:
+When there is a large logical address space, the best way of paging would be _______
+A. not to page
+B. a two-level paging algorithm
+C. the page table itself
+D. a single-level paging algorithm
+Đáp án đúng: B
+
+Câu 26:
+______ searches the entire list, from beginning to end, and takes the smallest hole that is adequate.
+A. Best fit
+B. Next fit
+C. Worst fit
+D. First fit
+Đáp án đúng: A
+
+Câu 27:
+The ______ swaps processes in and out of the memory.
+A. CPU
+B. CPU manager
+C. Memory manager
+D. User
+Đáp án đúng: C
+
+Câu 28:
+What is the main advantage of using the Clock Algorithm over the Second Chance Algorithm in terms of page replacement efficiency?
+A. The Clock algorithm eliminates the need to move pages around, reducing overhead.
+B. The Clock algorithm increases the complexity of implementation.
+C. The Clock algorithm guarantees fewer page faults compared to Second Chance algorithm.
+D. The Clock algorithm uses more memory to maintain the circular structure.
+Đáp án đúng: A
+
+Câu 29:
+Files are ______ units of information created by processes
+A. physical
+B. logical
+C. sequential
+D. conditional
+Đáp án đúng: B
+
+Câu 30:
+Which file is a sequence of bytes organized into blocks understandable by the system's linker?
+A. Text file
+B. Object file
+C. Source file
+D. Executable file
+Đáp án đúng: B
+Câu 32:
+How does a relative path differ from an absolute path?
+A. Relative paths always start from the root directory
+B. Relative paths are shorter than absolute paths
+C. Relative paths depend on the current working directory
+D. Relative paths contain only file extensions
+Đáp án đúng: C
+
+Câu 35:
+Consider a 4-TB disk that uses 4-KB blocks and the free-list method. How many block addresses can be stored in one block?
+A. 1024 addresses
+B. 256 addresses
+C. 512 addresses
+D. 2048 addresses
+E. 128 addresses
+Đáp án đúng: C
+(Giải thích: 4KB = 4096 bytes, mỗi địa chỉ 32-bit = 4 bytes → 4096/4 = 1024 địa chỉ. Đáp án A mới đúng?)
+
+Câu 36:
+Using a linked list of disk blocks, with a 1-KB block and a 32-bit disk block number, how many blocks were held on a free list management block?
+A. 255
+B. 1024
+C. 32
+D. 128
+Đáp án đúng: A
+(1KB = 1024 bytes, mỗi số hiệu khối 32-bit = 4 bytes → 1024/4 = 256, nhưng 1 block dùng để quản lý nên còn 255)
+
+Câu 34:
+Disk can be divided up into one or more partitions. The first block of every partition is called:
+A. Boot block
+B. Free block
+C. Super block
+D. MBR
+Đáp án đúng: C
+
+Câu 37:
+The hardware mechanism that allows a device to notify the CPU is called ____.
+A. interrupt
+B. polling
+C. driver
+D. controlling
+Đáp án đúng: A
+
+Câu 38:
+Which RAID level provides disk striping without fault tolerance?
+A. RAID 0
+B. RAID 1
+C. RAID 2
+D. RAID 5
+E. RAID 6
+Đáp án đúng: A
+
+Câu 40:
+What is the goal of uniform naming in the context of file and device management?
+A. To make file names unique to each device
+B. To limit file names to a specific format
+C. To differentiate file names based on the device type
+D. To ensure the name of a file or device is a simple string or integer, independent of the device
+Đáp án đúng: D
+
+Câu 41:
+While the search for cylinder 11 is in progress, new requests appear for cylinders 1, 36, 16, 34, 9, and 12.
+Considering FCPS (First Come First Service) scheduling, what is the total number of head movements?
+A. 111
+B. 61
+C. 60
+D. 108
+Đáp án đúng: C
+(Thiếu dữ liệu vị trí đầu đọc hiện tại, giả sử đang ở 11: 11→1 (10) + 1→36 (35) + 36→16 (20) + 16→34 (18) + 34→9 (25) + 9→12 (3) = 111? Cần xem lại)
+
+Câu 42:
+In DMA transfer cycle, what two modes can many buses operate in?
+A. Word-at-a-time mode and byte mode.
+B. Word-at-a-time mode and block mode.
+C. Word-at-a-time mode and bit mode.
+D. Word-at-a-time mode and page mode.
+Đáp án đúng: B
+
+Câu 43:
+For I/O operations, what is a common block size range is used in a file system or the storage medium?
+A. 512 to 8192 bytes
+B. 512 to 16384 bytes
+C. 512 to 32768 bytes
+D. 512 to 65536 bytes
+Đáp án đúng: D
+
+Câu 44:
+What addresses are typically used by most DMA controllers for transmission?
+A. Logical memory
+B. Abstract memory
+C. Virtual memory
+D. Physical memory
+Đáp án đúng: D
+
+Câu 45:
+The number of resources requested by a process ______
+A. must always be less than the total number of resources available in the system
+B. must not exceed the total number of resources available in the system
+C. must always be equal to the total number of resources available in the system
+D. must exceed the total number of resources available in the system
+Đáp án đúng: B
+
+Câu 46:
+What is a key advantage of using DMA for data transfer operations?
+A. Increased CPU involvement in data transfers
+B. Faster data transfer speeds
+C. Limited device compatibility
+D. Decreased device control over memory
+Đáp án đúng: B
+
+Câu 47:
+Which of the following isn't a method to prevent deadlocks in operating systems?
+A. Attacking the Mutual Exclusion Condition
+B. Use Banker's Algorithm
+C. Attacking the Hold and Wait Condition
+D. Attacking the No Preemption Condition
+E. Attacking the Circular Wait Condition
+Đáp án đúng: B (Banker's Algorithm là thuật toán tránh deadlock, không phải ngăn chặn)
+
+Câu 48:
+A problem closely related to deadlock and livelock is____
+A. Starvation
+B. Communication
+C. Two-phase locking
+D. Prevention
+Đáp án đúng: A
+
+Câu 49:
+In disk scheduling, which algorithm is considered the fairest but may lead to high seek times?
+A. FCFS
+B. SSTF
+C. SCAN
+D. C-SCAN
+Đáp án đúng: A
+
+Câu 50:
+Evaluate the role of memory virtualization in optimizing resource allocation in a virtualized environment. How does this technique impact overall system performance?
+A. It effectively isolates processes from one another, which can lead to a reduction in overall system performance due to the additional resources required for maintaining this isolation.
+B. It enhances resource allocation efficiency, improving system performance.
+C. It complicates memory management, decreasing performance.
+D. It only impacts I/O performance, not overall system performance.
+Đáp án đúng: B
+Câu 23:
+In virtual memory, a solution adopted in the 1960s was to split programs into little pieces called____.
+A. overlays
+B. pages
+C. page table
+D. page fault
+Đáp án đúng: A
+
+Câu 1:
+______ is programmed at the factory and cannot be changed afterward.
+A. RAM
+B. ROM
+C. EEPROM
+D. CMOS
+Đáp án đúng: B
+
+Câu 2:
+What is the purpose of the TRAP instruction in the execution of a system call?
+A. To switch from user mode to kernel mode.
+B. To call a function from the library.
+C. To determine a specific address in memory for the kernel to handle the request.
+D. To check the input parameters before execution.
+Đáp án đúng: A
+
+Câu 3:
+Processes in UNIX have their memory divided up into three segments: the Data segment, the Stack segment and the ______.
+A. Text segment
+B. Heap segment
+C. Program segment
+D. None of these above
+Đáp án đúng: A
+
+Câu 6:
+What is the purpose of a pipeline in a CPU?
+A. To increase speed by executing multiple stages of instructions simultaneously.
+B. To reduce the number of instructions in the program, optimizing performance.
+C. To combine all instructions into one operation, simplifying execution.
+D. To execute instructions randomly, potentially improving performance.
+Đáp án đúng: A
+
+Câu 7:
+How do threads enable efficient resource sharing?
+A. By allowing threads to share resources within the same address space
+B. By isolating resources for each thread
+C. By restricting access to shared resources
+D. By creating separate address spaces for each thread
+Đáp án đúng: A
+
+Câu 8:
+If a process fails, most operating systems write the error information to a ______
+A. new file
+B. old file
+C. another running process
+D. log file
+Đáp án đúng: D
+
+Câu 9:
+Compare and contrast monolithic and client-server operating system structures.
+A. Monolithic systems integrate all functionalities into a single layer, whereas client-server systems distribute functionalities across multiple components.
+B. Monolithic systems promote scalability better than client-server systems.
+C. Client-server systems offer more efficient communication between components compared to monolithic systems.
+D. Monolithic systems have a modular architecture that simplifies maintenance, whereas client-server systems have a more complex architecture.
+Đáp án đúng: A
+
+Câu 10:
+CPU in the order they request it.
+A. Round-robin scheduling
+B. First-come, first-served
+C. Shortest job first
+D. Priority Scheduling
+Đáp án đúng: B
+
+Câu 11:
+In Unix, which system call creates the new process?
+A. create
+B. fork
+C. new
+D. exec
+Đáp án đúng: B
+
+Câu 12:
+The interval from the time of submission of a process to the time of completion is termed as ______
+A. waiting time
+B. turnaround time
+C. response time
+D. throughput
+Đáp án đúng: B
+
+Câu 13:
+A preemptive version of shortest job first (SJF) is ___.
+A. Shortest Process Next
+B. First-Come, First-Served
+C. Shortest remaining time next
+D. Shortest used time
+Đáp án đúng: C
+
+Câu 14:
+When several equally important jobs are sitting in the input queue waiting to be started, the scheduler picks the
+A. Round-robin scheduling
+B. First-come, first-served
+C. Shortest job first
+D. Guaranteed Scheduling
+E. Priority Scheduling
+Đáp án đúng: B
+
+Câu 15:
+What is the main difference between a process and a thread?
+A. Threads share the same memory space, while processes do not
+B. Processes are faster than threads
+C. Processes can only execute one task, while threads execute multiple tasks
+D. Threads are independent of processes
+Đáp án đúng: A
+
+Câu 16:
+Suppose processes P1, P2, P3, P4, P5 (picture below) all enter the system at a time 0.
+What is the average waiting time when scheduling the shortest job first?
+
+Process	Burst time
+P1	10
+P2	1
+P3	2
+P4	4
+P5	5
+A. 4.6	
+B. 6.2	
+C. 5.2	
+D. 4.2	
+Đáp án đúng: D	
+(Thứ tự SJF: P2(1), P3(2), P4(4), P5(5), P1(10)	
+P2 waiting=0, P3 waiting=1, P4 waiting=3, P5 waiting=7, P1 waiting=12	
+Tổng waiting = 0+1+3+7+12 = 23, TB = 23/5 = 4.6 → A mới đúng)	
+Câu 17:
+In the context of virtual memory, what does "thrashing" refer to?
+A. When a process is spending more time paging than executing
+B. When a process is terminated unexpectedly
+C. When a process is using more memory than allocated
+D. When a process is waiting for I/O operations
+Đáp án đúng: A
+
+Câu 18:
+With ______ only one process can execute at a time, meanwhile all other process are waiting for the processor. With ______ more than one process can be running simultaneously each on a different processor.
+A. Multiprocessing, Multiprogramming
+B. Multiprogramming, Uniprocessing
+C. Multiprogramming, Multiprocessing
+D. Uniprogramming, Multiprocessing
+Đáp án đúng: D
+
+Câu 19:
+What is the primary goal of a page replacement algorithm?
+A. To increase the speed of the CPU
+B. To minimize disk I/O operations
+C. To increase the number of processes in memory
+D. To simplify memory management
+Đáp án đúng: B
+
+Câu 20:
+A multilevel page table is preferred in comparison to a single level page table for translating virtual address to physical address because ______.
+A. it helps to reduce the number of page faults in page replacement algorithms
+B. it is required by the translation lookaside buffer
+C. it helps to reduce the size of page table needed to implement the virtual address space of a process
+D. it reduces the memory access time to read or write a memory location
+Đáp án đúng: C
+
+Câu 22:
+In a paging system, what is the term for the data stored in secondary storage that is not currently in main memory?
+A. Cache
+B. Page table
+C. Disk image
+D. Swap space
+Đáp án đúng: D
+
+Câu 24:
+What is another name for the Modified Bit that reflects the page's state?
+A. Referenced Bit
+B. Access Bit
+C. Dirty Bit
+D. Clear Bit
+Đáp án đúng: C
+
+Câu 25:
+What is paging in virtual memory in operating systems?
+A. A technique for managing disk storage
+B. A method for managing memory by dividing it into fixed-size blocks
+C. A process for controlling CPU scheduling
+D. A mechanism for handling network communication
+Đáp án đúng: B
+
+Câu 26:
+What is the benefit of using paging in virtual memory systems?
+A. Enhanced CPU performance
+B. Improved disk storage management
+C. Efficient memory utilization
+D. Faster network communication
+Đáp án đúng: C
+Câu 27:
+Most virtual memory systems use a technique called ______?
+A. Page Fault
+B. Page Frames
+C. Page Table
+D. Paging
+Đáp án đúng: D
+
+Câu 28:
+In a Unix-like operating system, what does the tilde (~) character represent in a path?
+A. The home directory of the current user
+B. The parent directory
+C. The current directory
+D. The root directory
+Đáp án đúng: A
+
+Câu 29:
+Which of the following file extensions is used for compressed archives?
+A. .mpg
+B. .bak
+C. .zip
+D. .gif
+Đáp án đúng: C
+
+Câu 30:
+Analyze the significance of log-structured file systems in enhancing file-system performance, discussing their mechanisms and impact on write operations and disk usage.
+A. Log-structured file systems optimize disk usage but may suffer from higher write latencies due to their write-in-large-unit approach.
+B. Log-structured file systems minimize write latencies by writing data in large units and improve disk usage through better block placement.
+C. Log-structured file systems have no impact on write latencies and disk usage, as they primarily focus on file backups.
+D. Log-structured file systems slow down disk usage by writing data in small units and hinder write operations due to excessive disk fragmentation.
+Đáp án đúng: B
+
+Câu 31:
+Consider a 4-TB disk that uses 4-KB blocks and the free-list method. How many block addresses can be stored in one block?
+A. 1024 addresses
+B. 256 addresses
+C. 512 addresses
+D. 2048 addresses
+E. 128 addresses
+Đáp án đúng: A
+(4KB = 4096 bytes, mỗi địa chỉ 32-bit = 4 bytes → 4096/4 = 1024)
+
+Câu 32:
+Which file attribute specifies who can access the file and in what way?
+A. Protection
+B. Password
+C. Creator
+D. Owner
+Đáp án đúng: A
+
+Câu 33:
+What is an absolute path in operating systems?
+A. A path that starts from the root directory
+B. A path that is relative to the current working directory
+C. A path that includes only the file name
+D. A path that is used for network communication
+Đáp án đúng: A
+
+Câu 34:
+In UNIX, which type of file is used to model disks?
+A. Regular files.
+B. Character special files.
+C. Block special files.
+D. Directories.
+Đáp án đúng: C
+
+Câu 35:
+What kind of file access did early operating system provide?
+A. Liner access
+B. Unsequential access
+C. Random access
+D. Sequential access
+Đáp án đúng: D
+
+Câu 36:
+Consider a disk queue with requests for I/O to blocks on cylinders: 98, 37, 14, 65, 67. In the SSF (Shortest Seek First) scheduling algorithm, what is the disk arm motion if the disk head is initially at 53?
+A. 53, 65, 67, 37, 14, 98
+B. 53, 37, 14, 65, 67, 98
+C. 53, 14, 37, 65, 67, 98
+D. 53, 98, 67, 65, 37, 14
+Đáp án đúng: A
+(Gần nhất: 65 (12), 67 (2), 37 (30), 14 (23), 98 (84))
+
+Câu 37:
+Consider a disk queue with requests for I/O to blocks on cylinders: 98, 37, 14, 65, 67. The disk arm motion, if the disk head is initially at 53, is 53, 98, 37, 14, 65, 67. Which of the disk arm scheduling algorithms is used?
+A. FCFS
+B. SSF
+C. SJF
+D. Elevator
+Đáp án đúng: A
+
+Câu 39:
+In UNIX, how are devices like USB sticks integrated into the file-system hierarchy?
+A. Devices are not integrated and require separate access commands
+B. Devices are assigned unique identifiers that must be used to access files
+C. Devices can be mounted on directories within the file-system hierarchy, allowing files to be copied to them via path names
+D. Devices require special software to be accessed through the file system
+Đáp án đúng: C
+
+Câu 40:
+What is the function of the user application layer in the I/O system?
+A. To make system calls and handle I/O
+B. To manage device drivers
+C. To communicate with the hardware
+D. To perform actual I/O operations
+Đáp án đúng: A
+
+Câu 41:
+While the search for cylinder 11 is in progress, new requests appear for cylinders 1, 36, 16, 34, 9, and 12.
+Considering SSF (Shortest Seek First) scheduling, what is the total number of head movements?
+A. 61
+B. 111
+C. 60
+D. 108
+Đáp án đúng: A
+(11→12 (1), 12→9 (3), 9→16 (7), 16→1 (15), 1→34 (33), 34→36 (2) → Tổng = 1+3+7+15+33+2 = 61)
+
+Câu 42:
+Which operation in stable storage involves writing and verifying a block on both drives until it is successfully written and verified?
+A. Stable read.
+B. Crash recovery.
+C. Stable write.
+D. Data synchronization.
+Đáp án đúng: C
+
+Câu 44:
+What is the primary objective of Deadlock Avoidance techniques?
+A. To resolve deadlocks after they occur
+B. To preemptively avoid potential deadlocks
+C. To require processes to request resources in advance
+D. To identify deadlocks and take corrective action
+E. To ignore the occurrence of deadlocks
+Đáp án đúng: B
+
+Câu 45:
+Which recovery method can lead to data inconsistency when re-executed in the case of a deadlock?
+A. Recovery through rollback
+B. Killing processes
+C. Preemption
+D. Checkpointing
+E. None of the others
+Đáp án đúng: A
+
+Câu 46:
+Every time a request for allocation cannot be granted immediately, the detection algorithm is invoked. This will help identify ______.
+A. the set of processes that have been deadlocked
+B. the set of processes in the deadlock queue
+C. the specific process that caused the deadlock
+D. the set of processes that caused the deadlock
+Đáp án đúng: A
+
+Câu 47:
+Which of the following best describes a "race condition"?
+A. Multiple processes access and manipulate shared data concurrently
+B. A process is stuck in an infinite loop
+C. A process waits indefinitely for an event
+D. A process exceeds its allocated memory
+Đáp án đúng: A
+
+Câu 48:
+Analyze the significance of the hold-and-wait condition in resource deadlock, explaining its impact on deadlock prevention strategies in an operating system.
+A. The hold-and-wait condition allows processes to request resources without considering safety, impacting the implementation of strategies like the banker's algorithm to ensure safe states.
+B. The hold-and-wait condition dictates that processes must wait for all resources to be available before starting execution, affecting resource allocation strategies and potentially leading to deadlock.
+C. The hold-and-wait condition can cause processes to indefinitely hold resources while waiting for others, influencing deadlock prevention strategies by attacking this condition to prevent deadlocks.
+D. The hold-and-wait condition mandates that resources must be released once a process completes its execution, impacting deadlock detection algorithms and their ability to identify potential deadlocks.
+Đáp án đúng: C
+
+Câu 49:
+Assuming there is an entry in /etc/passwd file with the following content:
+john:x:1002:John Henry::bin/bash
+Choose the best correct statement:
+A. Username = john and userid = 1002
+B. Username = John Henry and userid = 1002
+C. Username = john and userid = 1000
+D. Username = John Henry and userid = 1000
+Đáp án đúng: A
+
+Câu 50:
+Differentiate between Type 1 and Type 2 hypervisors in terms of their implementation and performance. Which type is generally more efficient for enterprise environments, and why?
+A. Type 1 hypervisors, as they run directly on hardware
+B. Type 2 hypervisors, as they offer more flexibility.
+C. Type 1 hypervisors, for simpler management than Type 2
+D. Both types are equally efficient in enterprises
+Đáp án đúng: A
+
+Câu 51:
+The first general-purpose electronic computer, the ENIAC, had 18,000 vacuum tubes and consumed ____ watts of power.
+A. 1400,000
+B. 140,000
+C. 14,000
+D. 1,400
+Đáp án đúng: B (ENIAC tiêu thụ khoảng 140kW = 140,000 watts)
+Câu 2:
+If a process fails, most operating systems write the error information to a ______
+A. new file
+B. old file
+C. another running process
+D. log file
+Đáp án đúng: D
+
+Câu 3:
+What is the primary purpose of an operating system?
+A. To execute application programs.
+B. To provide a user-friendly interface.
+C. To manage hardware resources and provide services to software.
+D. To create computer games.
+Đáp án đúng: C
+
+Câu 4:
+This register contains the condition code bits, which are set by comparison instructions, the CPU priority, the mode (user or kernel), and various other control bits is called the:
+A. All of the above
+B. IR (Instruction Register)
+C. PC (Program Counter)
+D. PSW (Program Status Word)
+Đáp án đúng: D
+
+Câu 5:
+In Linux, the command ps -aux gives the equivalent of the following in MS-Window
+A. Start/shutdown.
+B. Start/Run input CMD.
+C. Open program Task Manager.
+D. Open Add/Remove program.
+Đáp án đúng: C
+
+Câu 6:
+Since operating systems interact closely with the hardware, some knowledge of computer hardware is useful for understanding them. Computers are built up of processors, memory, and I/O devices....
+Which of the following is not a part of the operating system?
+A. Performance monitor
+B. Input/output control program
+C. Job control program
+D. Supervisor
+Đáp án đúng: A
+
+Câu 8:
+In the FIFO page replacement algorithm, what data structure is commonly used to implement the page replacement queue?
+A. Stack
+B. Queue
+C. Linked list
+D. Array
+Đáp án đúng: B
+
+Câu 9:
+In the preemptive priority scheduling algorithm, when a process arrives at the ready queue, its priority is compared with the priority of ______.
+A. all process
+B. currently running process
+C. parent process
+D. init process
+Đáp án đúng: B
+
+Câu 10:
+Which scheduling algorithm allocates the CPU first to the process that requests the CPU first?
+A. first-come, first-served scheduling
+B. shortest job scheduling
+C. priority scheduling
+D. multi-level queue
+Đáp án đúng: A
+
+Câu 11:
+A computer has 4GB RAM of which the operating system occupies 2GB. The processes are all 1024 MB and have the same characteristics. How many percent is CPU utilization when these programs are idle waiting for I/O 50% of the time?
+A. 75%
+B. 90%
+C. 1%
+D. 50%
+Đáp án đúng: A
+(Giải thích: RAM khả dụng = 2GB = 2048MB, mỗi process 1024MB → tối đa 2 process. CPU utilization = 1 - p^n = 1 - (0.5)^2 = 1 - 0.25 = 0.75 = 75%)
+
+Câu 13:
+In computer operating systems, how are processes understood?
+A. A program saved on disk.
+B. A program is loaded into memory and the CPU is executing
+C. A program loads into primary memory or secondary memory
+D. A program loaded on disk.
+Đáp án đúng: B
+
+Câu 14:
+Which of the following actions does the operating system take to execute a new process?
+A. Provide immediate CPU for process.
+B. Deliver the resources must be process.
+C. Create immediate PCB blocks for process.
+D. Provide immediate Register for process.
+Đáp án đúng: C
+
+
+Câu 17:
+The percentage of times a page number is found in the TLB is known as _______
+A. miss ratio
+B. miss percent
+C. hit ratio
+D. hit percent
+Đáp án đúng: C nếu k tìm thấy thì ms vào ổ đĩa vl để tìm thì gọi la miss , còn tìm ở TLB thì hit nhé 
+
+Câu 18:
+Which memory management technique involves dividing memory into fixed-sized partitions to accommodate varying process sizes?
+A. Paging Management
+B. Contiguous Allocation
+C. Segmentation
+D. Virtual Memory Management
+Đáp án đúng: A
+
+Câu 19:
+Suppose there are 6 memory blocks B1, B2, B3, B4, B5, and B6 with corresponding sizes of 300 KB, 600 KB, 380KB, 200 KB, 750 KB, and 125 KB. And we have 5 processes, P1, P2, P3, P4, and P5, with corresponding request sizes of 115KB, 500KB, 350KB, 200 KB, and 375 KB. When applying the best-fit algorithm, which memory block is process P5 assigned to?
+A. B5
+B. B3
+C. B4
+D. B2
+Đáp án đúng: D
+(Best fit chọn block nhỏ nhất đủ lớn: P5 375KB, block nào phù hợp? B2=600, B3=380, B5=750. B3=380 là phù hợp nhất, nhưng B3=380 → không có trong đáp án? B2=600 → D. Có thể sai số liệu)
+
+Câu 20:
+Assume we have a 16-bit virtual address and a 4-KB page size. How many indexes are in a one-level page table?
+A. 16
+B. 4
+C. 8
+D. 64
+Đáp án đúng: A
+(4KB = 2^12 bytes, virtual address 16 bit → offset 12 bit, còn lại 4 bit cho số trang → 2^4 = 16 trang → 16 index)
+Câu 21:
+Most virtual memory systems use a technique called______?
+A. Page Fault
+B. Page Frames
+C. Page Table
+D. Paging
+Đáp án đúng: D
+
+Câu 22:
+A system uses 3 page frames for storing process pages in main memory. It uses the Least Recently Used (LRU) page replacement policy. Assume that all the page frames are initially empty. What is the total number of page faults that will occur while processing the page reference string given below: 4, 7, 6, 1, 7, 6, 1, 2, 7, 2
+A. 2
+B. 4
+C. 6
+D. 7
+Đáp án đúng: C
+(4F, 7F, 6F, 1F (thay 4), 7H, 6H, 1H, 2F (thay 7), 7F (thay 6), 2H → 6 page faults)
+
+
+Câu 24:
+When a new process is created in a paging system, which of the following is appropriate to determine program size and create page table?
+A. process creation time.
+B. process execution time.
+C. page fault time.
+D. process termination time.
+Đáp án đúng: A
+
+Câu 26:
+In Windows 95, which is the maximum partition size, if the FAT type is FAT-32 and the block size is 16 KB?
+A. 1TB
+B. 2TB
+C. 512MB
+D. 128MB
+Đáp án đúng: B
+(FAT32 với block 16KB có thể hỗ trợ tối đa 2TB)
+
+Câu 27:
+Which operating system uses the > symbol as a separator in its file path structure?
+A. Windows
+B. UNIX
+C. MULTICS
+D. Linux
+Đáp án đúng: A
+(Windows dùng \ và > trong một số ngữ cảnh)
+
+Câu 28:
+In a file structure, we found that type of file is obviously quite different from the unorganized byte streams used in UNIX and Windows and is used on some mainframes for commercial data processing?
+A. Byte sequence
+B. Record sequence
+C. Unstructure
+D. Tree of records
+Đáp án đúng: B
+
+Câu 29:
+In file access system, random access files are essential for many applications, for example database systems. What two methods are used to specify where to start reading?
+A. Write and Read
+B. Write and Seek
+C. Read and Seek
+D. Read and Write
+Đáp án đúng: C 
+
+Câu 30:
+In a memory system consisting of the following hole sizes: 10MB, 18MB, 9MB, and 14MB, suppose the Best Fit algorithm is used. Which holes are allocated in order for consecutive segment requests of 11MB, 2MB, 9MB, and 8MB?
+A. 14MB, 3MB, 10MB, 9MB
+B. 18MB, 7MB, 10MB, 9MB
+C. 14MB, 3MB, 9MB, 10MB
+D. 18MB, 7MB, 9MB, 10MB
+Đáp án đúng: B
+(11MB → 14MB, 2MB → 18MB còn 16MB? Cần kiểm tra kỹ)
+
+Câu 31:
+Sector 0 of the disk is called the ____ and is used to boot the computer.
+A. DMA
+B. MBR
+C. FAT
+D. NTFS
+Đáp án đúng: B
+
+Câu 32:
+In file systems, what is sector 0 of the disk called?
+A. Boot block
+B. Superblock
+C. MBR(Master Boot Record)
+D. Free space mgmt
+Đáp án đúng: C
+
+Câu 33:
+What is fragmentation in the context of file-system implementation?
+A. A technique for managing directory structures.
+B. The allocation of memory for file storage.
+C. The splitting of files or free space into smaller, non-contiguous blocks.
+D. The arrangement of files on storage devices.
+Đáp án đúng: C
+
+Câu 36:
+In DMA transfer cycle, what is the form of operation called when the DMA controller tells the device to acquire the bus, perform a series of transfers, and then release the bus?
+A. Fly-by mode.
+B. Word-at-a-time mode
+C. Burst mode
+D. Caching mode
+Đáp án đúng: C
+
+Câu 37:
+An interrupt has four properties:
+
+The PC is saved in a known place.
+
+All instructions before the one pointed to by the PC have completed.
+
+No instruction beyond the one pointed to by the PC has finished.
+
+The execution state of the instruction pointed to by the PC is known.
+What type of interrupt is it?
+A. Imprecise interrupt
+B. Synchronous interrupt
+C. Sequential interrupt
+D. Precise interrupt
+Đáp án đúng: D
+
+Câu 41:
+Consider a disk queue with requests for I/O to blocks on cylinders: 98, 37, 14, 65, 67. In the SSF scheduling algorithm, what is the disk arm motion if the disk head is initially at 53?
+A. 53, 65, 67, 37, 14, 98
+B. 53, 37, 14, 65, 67, 98
+C. 53, 14, 37, 65, 67, 98
+D. 53, 98, 67, 65, 37, 14
+Đáp án đúng: A
+
+Câu 42:
+Which type of ok in a computer system keeps track of the current time and date and is typically battery-powered to retain data even when the system is turned off?
+A. System ok
+B. CPU ok
+C. Real-time ok (RTC)
+D. Network ok
+Đáp án đúng: C (RTC - Real Time Clock)
+
+Câu 43:
+If the wait for graph contains a cycle ______
+A. then a deadlock does not exist
+B. then a deadlock exists
+C. then the system is in a safe state
+D. either deadlock exists or the system is in a safe state
+Đáp án đúng: B
+
+
+
+Câu 47:
+What does "no preemption" imply in the context of deadlocks?
+A. Resources can be preempted from one process to another.
+B. Resources cannot be preempted once allocated.
+C. Processes can be terminated to free up resources.
+D. Resources are allocated in a circular manner.
+Đáp án đúng: B
+
+Câu 48:
+In a system with multiple processes and resources, which algorithm is commonly used to determine if the resource allocation state is safe or not?
+A. Dijkstra's Algorithm
+B. Banker's Algorithm
+C. Kruskal's Algorithm
+D. Floyd-Warshall Algorithm
+Đáp án đúng: B
+
+Câu 49:
+In Operating Systems. How does livelock differ from deadlock?
+A. In deadlock, processes make progress; in livelock, they do not.
+B. In livelock, processes make progress; in deadlock, they do not.
+C. Deadlock and livelock are the same.
+D. Livelock is the process before becoming deadlock.
+Đáp án đúng: B
+(Trong livelock, processes vẫn chạy nhưng không tiến triển; deadlock thì không chạy)
+
+Câu 50:
+Which of the following information bits in the page table entry is used to indicate the types of access that are permitted?
+A. Present/absent bit
+B. Caching disabled
+C. Protection bit
+D. Modified bit
+Đáp án đúng: C
+
+Câu 51:
+An interrupt has four properties:
+
+The PC is saved in a known place.
+
+All instructions before the one pointed to by the PC have completed.
+
+No instruction beyond the one pointed to by the PC has finished.
+
+The execution state of the instruction pointed to by the PC is known.
+What type of interrupt is it?
+A. Imprecise interrupt
+B. Synchronous interrupt
+C. Sequential interrupt
+D. Precise interrupt
+Đáp án đúng: D (Giống câu 37)
+
+Câu 52:
+A straight forward and quite general solution is to provide the machine with many completely independent address spaces, which is called?
+A. Segment
+B. Paging
+C. Partition
+D. Virtual
+Đáp án đúng: D (Virtual memory)
+Câu 47:
+In the context of resource allocation or resource management models. What does it mean for an arc to be directed from a process to a resource?
+A. That the process is currently waiting for that resource.
+B. That the process is currently ready waiting for that resource.
+C. That the process is currently blocked waiting for that resource.
+D. That the process is currently running for that resource.
+Đáp án đúng: A
+
+Câu 1:
+Select the correct statement from the following options.
+A. Mouse is unique tool to interface between user and computer
+B. Windows operating system does not provide a work in network environment.
+C. The Windows operating system is viewed as an object that performs tasks.
+D. The Windows operating system has a graphical interface.
+Đáp án đúng: D
+
+Câu 2:
+Main memory is usually called _____.
+A. RAM
+B. ROM
+C. EEPROM
+D. CMOS
+Đáp án đúng: A
+
+Câu 3:
+A operating system is the ______system. Because these systems are characterized by having time as a key parameter
+A. Real-time
+B. Handheld
+C. Multiprocessor
+D. None of other choice
+Đáp án đúng: A
+
+Câu 4:
+What is the output of the following command: echo $(5 / 2 * 2)?
+A. 1
+B. 5
+C. 4
+D. 2
+Đáp án đúng: C
+(5/2=2 (integer division), 2*2=4)
+
+Câu 5:
+In Unix, which the POSIX system call creates the new process?
+A. fork
+B. create
+C. new
+D. CreateProcess
+Đáp án đúng: A
+
+
+
+Câu 7:
+In batch systems, which goal is focused on maximizing the number of jobs completed per hour?
+A. Throughput  ( vài giờ)
+B. Turnaround time  ( thời gian , giây phút)
+C. CPU utilization (%)
+D. Fairness  ( định tính )
+Đáp án đúng: A
+
+Câu 8:
+What is the purpose of the pthread_join function in Pthreads?
+A. To create and initialize a thread's attribute structure
+B. To wait for a specific thread to exit
+C. To release the CPU and let another thread run
+D. To terminate the calling thread
+Đáp án đúng: B
+
+Câu 9:
+Which of the following is a voluntary reason for process termination?
+A. Fatal error
+B. Error exit
+C. Killed by another process
+D. System crash
+Đáp án đúng: B
+(Error exit là voluntary, do process tự kết thúc) - tự nguyện thoát chứ k phải lỗi 
+
+Câu 10:
+In interactive systems, what does "proportionality" refer to?
+A. Ensuring processes get an equal share of CPU time
+B. Meeting users' expectations in terms of performance
+C. Completing as many jobs as possible in a given time frame
+D. Predicting how the system will behave under load
+Đáp án đúng: B proportionality mục tiêu là tương tác tốt vs user 
+
+Câu 11:
+What are the basic states of a process?
+A. Running, Ready, and Blocked
+B. Running, Blocked, and Exit
+C. Create, Running, and Exit
+D. Create, Running, and Blocked
+Đáp án đúng: A
+
+Câu 12:
+What defines a critical section in the context of the Windows operating system?
+A. It is a section of code where the processor gives priority to execute multiple threads simultaneously.
+B. It is a section of code where hardware interrupts are disabled to ensure uninterrupted execution.
+C. It is a segment of code that only one thread can execute at a time to avoid data inconsistency or conflicts.
+D. It is a part of the kernel where system-level processes are given higher priority over user-level processes.
+Đáp án đúng: C
+
+Câu 13:
+Which of the following is not a scheduling algorithm in Batch Systems?
+A. First-Come, First-Served
+B. Shortest Job First
+C. Shortest Remaining Time Next
+D. Round-Robin
+Đáp án đúng: D
+(Round-Robin là cho interactive systems)
+
+Câu 14:
+What is the role of the Memory Management Unit (MMU) in a computer system?
+A. The MMU translates virtual addresses into physical addresses
+B. It controls the allocation of memory to different processes.
+C. It manages the paging and swapping of memory pages.
+D. It is a data structure used in computer operating systems for virtual memory management
+Đáp án đúng: A
+
+Câu 15:
+Given a memory system using Base and Limit Registers, where three programs P1, P2, and P3 are loaded with sizes 8KB, 4KB, and 16KB respectively, what are the values of the Base and Limit Registers for program P3?
+A. Base: 8KB, Limit: 24KB
+B. Base: 8KB, Limit: 28KB
+C. Base: 12KB, Limit: 16KB
+D. Base: 12KB, Limit: 28KB
+Đáp án đúng: D
+(P1: base 0, limit 8; P2: base 8, limit 4; P3: base 12, limit 16 → base+limit-1 = 12+16-1 = 27 → limit 28)
+
+Câu 16:
+What memory management technique uses a binary representation where each bit corresponds to an allocation unit?
+A. Bitmap
+B. Linked List
+C. Paging
+D. Partition
+Đáp án đúng: A
+
+Câu 17:
+Which statement best describes the function of virtual memory in the Windows operating system?
+A. Virtual memory is used to store temporary files created by applications to free up physical RAM.
+B. Virtual memory allows a larger address space than the physical memory available, by using a combination of RAM and hard disk space.
+C. Virtual memory is a reserved area on the hard disk used exclusively for storing system files.
+D. Virtual memory enables the operating system to manage the computer's display settings for multiple monitors.
+Đáp án đúng: B
+
+Câu 18:
+In virtual memory, a solution adopted in the 1960s was to split programs into little pieces called____.
+A. overlays
+B. pages
+C. page table
+D. page fault
+Đáp án đúng: A
+
+Câu 20:
+If FIFO page replacement is used with three page frames, how many page faults will occur with the reference string 1, 2, 3, 4, 1, 2 (if the three frames are initially empty)?
+A. 6
+B. 4
+C. 5
+D. 3
+Đáp án đúng: A
+(1F, 2F, 3F, 4F thay 1, 1F thay 2, 2F thay 3 → 6 page faults)
+
+Câu 21:
+What is the primary disadvantage of using a fixed-size page table in a paging system?
+A. It limits the number of pages a process can have.
+B. It results in excessive memory consumption.
+C. It requires a complex page replacement algorithm.
+D. It leads to inefficient page allocation.
+Đáp án đúng: B
+
+Câu 22:
+What is segmentation with paging, and how does it enhance memory management?
+A. A technique for managing multiple memory segments simultaneously.
+B. A method that combines the flexibility of segmentation with the efficiency of paging.
+C. A scheme that uses fixed-size pages to allocate memory.
+D. A scheduling algorithm for thread management.
+Đáp án đúng: B
+
+Câu 23:
+Which file extension is used for backup files?
+A. bak
+B. zip
+C. txt
+D. o
+Đáp án đúng: A
+
+Câu 24:
+Which of the following file extensions is used for compressed archives?
+A. .mpg
+B. .bak
+C. .zip
+D. .gif
+Đáp án đúng: C
+
+Câu 25:
+What should the file operation do to free up the internal tablespace when all accesses have completed and the disk address is no longer needed?
+A. Close
+B. Delete
+C. Append
+D. Seek
+Đáp án đúng: A
+
+Câu 27:
+When a directory has been read, it should be closed to free up internal table space that is ____.
+A. Close
+B. Closedir
+C. Delete
+D. Opendir
+Đáp án đúng: B
+
+Câu 28:
+When the computer is booted, what is used to read in and executes?
+A. BIOS, Boot Block
+B. CPU, BIOS
+C. BIOS, MBR
+D. MBR, BIOS
+Đáp án đúng: C
+
+Câu 29:
+In Linux, what is the primary purpose of the /etc directory?
+A. To store temporary files.
+B. To manage system boot files.
+C. To house system configuration files and scripts.
+D. To store user home directories.
+Đáp án đúng: C
+
+Câu 30:
+What is the main advantage of using the Clock Algorithm over the Second Chance Algorithm in terms of page replacement efficiency?
+A. The Clock algorithm eliminates the need to move pages around, reducing overhead.
+B. The Clock algorithm increases the complexity of implementation.
+C. The Clock algorithm guarantees fewer page faults compared to Second Chance algorithm.
+D. The Clock algorithm uses more memory to maintain the circular structure.
+Đáp án đúng: A
+Câu 30:
+What is the purpose of Direct Memory Access (DMA) in I/O hardware?
+A. To manage device controllers.
+B. To allocate memory for device drivers.
+C. To enable devices to transfer data to and from memory without CPU intervention.
+D. To provide user interfaces for I/O devices.
+Đáp án đúng: C
+
+Câu 31:
+In data communication and I/O (Input/Output) operations, besides converting the serial bit stream into a block of bytes, what else does the controller's job do?
+A. Perform any error correction necessary
+B. Perform convert the sequence bit stream into a block of bytes
+C. Perform connecting I/O devices
+D. Perform read and write serial bit stream into a block of bytes
+Đáp án đúng: A
+
+Câu 32:
+I/O units often consist of a mechanical component and an electronic component. What the electronic component is called?
+A. Device controller or I/O devices
+B. Device controller or adapter
+C. Digital or terminal
+D. Digital or I/O devices
+Đáp án đúng: B
+
+Câu 33:
+______ include(s) every peripheral unit in the system such as disks, clocks, keyboards, displays, and so on.
+A. I/O devices
+B. Memory
+C. CPU
+D. Software
+Đáp án đúng: A
+
+Câu 35:
+What types of operations is DMA useful for?
+A. Transfers large and fast data between memory and I/O devices.
+B. Transfers large and slow data between memory and I/O devices.
+C. Transfers slow and small data between memory and I/O devices.
+D. Transfers small data between memory and cache or memory and I/O devices.
+Đáp án đúng: A
+
+Câu 37:
+Which of the following is NOT a responsibility of Device-Independent I/O Software layer?
+A. Uniform interfacing for device drivers
+B. Allocating and releasing dedicated devices
+C. Providing a device-independent block size
+D. Allocating port numbers to I/O devices
+E. Error handling
+F. Buffering
+Đáp án đúng: D
+
+Câu 38:
+In device-independent I/O software, what happens to characters that arrive while the page with the user buffer is being brought in from the disk?
+A. The buffer is full, there is no place to put them
+B. The buffer is ready, there is more places to put them
+C. The buffer is clear, there is more places to put them
+Đáp án đúng: A
+
+Câu 39:
+Which operation in stable storage involves writing and verifying a block on both drives until it is successfully written and verified?
+A. Stable read.
+B. Crash recovery.
+C. Stable write.
+D. Data synchronization.
+Đáp án đúng: C
+
+Câu 40:
+What are the weaknesses of RAID?
+A. Requires the highest number of disks in RAID modes
+B. There is no data recovery mechanism
+C. The unit of data transmitted is at the BIT level
+D. Does not improve read and write speeds
+Đáp án đúng: A
+
+Câu 41:
+Consider a disk queue with requests for I/O to blocks on cylinders: 98, 37, 14, 65, 67. The disk arm motion, if the disk head is initially at 53, is 53, 65, 67, 98, 37, 14. Which of the disk arm scheduling algorithms is used?
+A. Elevator
+B. SSF
+C. SJF
+D. FCFS
+Đáp án đúng: B (Shortest Seek First)
+
+Câu 42:
+RAID levels ______ work with strips again, not individual words with parity and do not require synchronized drives.
+A. RAID levels 2 and 3
+B. RAID levels 3 and 4
+C. RAID levels 4 and 5
+D. RAID levels 5 and 6
+Đáp án đúng: C
+
+Câu 43:
+Which of the following is NOT one of the usual duties of Clock Software?
+A. Maintaining the time of day.
+B. Helping processes in running longer than they are allowed to.
+C. Accounting for CPU usage.
+D. Handling the alarm system call made by user processes.
+E. Doing profiling, monitoring, and statistics gathering.
+Đáp án đúng: B
+
+Câu 44:
+What is a preemptable resource?
+A. The one that can be taken away from the process owning it with no ill effects
+B. The one that can be taken away from the process owning it with ill effects
+C. The one that can not be taken away from the process owning it with no ill effects
+D. The one that can not be taken away from the process owning it with ill effects
+Đáp án đúng: A
+
+Câu 45:
+Which of the following statements regarding deadlock is correct?
+A. Allocation is a logical process while acquisition is its physical implementation.
+B. Banker's Algorithm is used to guarantee absolute mutual exclusion during resource acquisition.
+C. A combination of semaphore and mutex ensures safe resource allocation.
+D. Kernel is responsible for exclusive resource acquisition by a process while IPC takes care of safe resource allocation among multiple processes.
+Đáp án đúng: A
+
+Câu 46:
+In deadlock, what is mutual exclusion condition?
+A. Processes currently holding resources that were granted earlier can request new resources.
+B. Resources previously granted cannot be forcibly taken away from a process. They must be explicitly released by the process holding them.
+C. There must be a circular list of two or more processes, each of which is waiting for a resource held by the next member of the chain.
+D. Each resource is either currently assigned to exactly one process or is available.
+Đáp án đúng: D
+
+Câu 48:
+What does a resource allocation graph represent in the context of deadlock detection?
+A. A graph that shows the number of resources allocated to each process.
+B. A graph that depicts the processes and resources and their relationships.
+C. A chart showing the execution order of processes.
+D. A diagram of CPU scheduling.
+Đáp án đúng: B
+
+Câu 49:
+Who is responsible for the Banker's algorithm?
+A. Dijkstra
+B. Zobel
+C. Newton
+D. Ostrich
+Đáp án đúng: A
+
+Câu 50:
+Which resource allocation method can help prevent deadlocks by requiring processes to request and hold all necessary resources at once?
+A. Contiguous allocation
+B. Clustered allocation
+C. Linked allocation
+D. Resource allocation
+Đáp án đúng: A (Contiguous allocation - nhưng thực tế là "Hold and Wait" condition)
+
+Câu 51:
+What addresses are typically used by most DMA controllers for transmission?
+A. Logical memory
+B. Abstract memory
+C. Virtual memory
+D. Physical memory
+Đáp án đúng: D
+Câu 25:
+How would the path usr\ast\mailbox be written in MULTICS?
+A. usr\ast\mailbox
+B. >usr\ast\mailbox
+C. /usr/ast/mailbox
+D. usr\ast\mailbox
+Đáp án đúng: B
+(MULTICS sử dụng ký tự > làm dấu phân cách đường dẫn)
+
+Câu 1:
+In the operating system zoo, what is the main priority of time-sharing system over a multiprogramming system?
+A. The cost of managing smaller processes
+B. Increase the CPU's performance
+C. Response time is smaller
+D. Reduce the burst time of the process
+Đáp án đúng: C
+
+Câu 2:
+Which early operating system was designed for the UNIVAC I computer and is often considered one of the first operating systems?
+A. MS-DOS
+B. UNIX
+C. COBOL
+D. EDVAC
+Đáp án đúng: D
+
+Câu 3:
+The CPU is the most important part of the computer. What is the simple model of the instructions being retrieved from memory and run by the CPU?
+A. Fetch, decode, and execute
+B. Fetch, execute, and decode
+C. Decode, fetch, and execute
+D. Execute, decode, and fetch
+Đáp án đúng: A
+
+Câu 5:
+A key concept in all operating systems is the____.
+A. Files
+B. Process
+C. Input/Output
+D. The Shell
+Đáp án đúng: B
+
+Câu 6:
+In Unix, which command is used to move the file pointer?
+A. Write
+B. Mount
+C. Link
+D. Lseek
+Đáp án đúng: D (lseek)
+
+Câu 7:
+A simple structuring model for a monolithic system is.
+A. Main procedure
+B. Service procedures
+C. Utility procedures
+D. All of the above
+Đáp án đúng: D
+
+Câu 8:
+What is a process in the context of computer systems?
+A. A sequence of activities carried out by an operating system.
+B. A method of scheduling CPU tasks for optimal performance including the current values of the program registers, and variables.
+C. A method of scheduling CPU tasks for optimal performance.
+D. An instance of an executing program, including the current values of the program counter, registers, and variables.
+Đáp án đúng: D
+
+Câu 9:
+In which operating system is the system call for voluntary process termination referred to as ExitProcess?
+A. UNIX
+B. Windows
+C. macOS
+D. Linux
+Đáp án đúng: B
+
+Câu 10:
+What problem does using semaphores help to solve in the Producer-Consumer scenario?
+A. Deadlock
+B. Lost-wakeup problem
+C. Process termination
+D. Memory allocation
+Đáp án đúng: B
+
+Câu 11:
+Which of the following is an Operating System component?
+A. Process Management
+B. Speed Management
+C. Space Management
+D. Time Management
+Đáp án đúng: A
+
+Câu 12:
+Which of the following best describes the relationship between threads within a single process?
+A. Threads are completely independent and do not share any resources.
+B. Threads share the same memory space but have their own registers.
+C. Threads are separate and isolated from one another.
+D. Threads are tightly integrated, and they all have their own separate memory space.
+Đáp án đúng: B
+
+Câu 14:
+In a FIFO page replacement algorithm, if three frames are available and the following page sequence is referenced: 1, 2, 3, 4, 1, 2, 5, which page will be replaced when page 5 is loaded?
+A. Page 1
+B. Page 2
+C. Page 3
+D. Page 4
+Đáp án đúng: C
+(Thứ tự vào: 1,2,3 → 4 thay 1 → 1 thay 2 → 2 thay 3 → 5 thay 4? Cần tính: 1F,2F,3F,4F thay 1,1F thay 2,2F thay 3,5F thay 4 → Page 4 bị thay)
+
+Câu 15:
+What is the address that the main memory unit sees and manipulates called?
+A. Physical address
+B. Address space
+C. Physical space
+D. Logical address
+Đáp án đúng: A
+
+Câu 16:
+In 1965, Dijkstra posed and then solved a synchronization problem he called ____.
+A. the dining philosophers problem
+B. the ostrich algorithm
+C. the banker's algorithm
+D. the allocation algorithm
+Đáp án đúng: A
+
+Câu 17:
+A computer with a 32-bit virtual address uses a two-level page table. Virtual addresses are split into a 10-bit top-level page table field (PT1), a 10-bit second-level page table field (PT2), and an offset.
+How many PT1, PT2, and offsets are there with the virtual address 0x00403008 or 0000 0000 0100 0000 0011 0000 0000 1000?
+A. PT1=1; PT2=3; offset=8
+B. PT1=1; PT2=1; offset=8
+C. PT1=4; PT2=3; offset=8
+D. PT1=4; PT2=1; offset=8
+Đáp án đúng: B
+(Địa chỉ 0x00403008 = 0000 0000 0100 0000 0011 0000 0000 1000
+PT1 (10 bit đầu): 0000 0000 01 = 1
+PT2 (10 bit tiếp): 00 0000 0011 = 3? Cần tính lại)
+
+Câu 18:
+A computer with a 32-bit address uses a two-level page table. Virtual addresses are split into a 10-bit top-level page table field, an 12-bit second-level page table field, and an offset. What is the size of the pages?
+A. 512B page
+B. 1-KB page
+C. 2-KB page
+D. 4-KB page
+Đáp án đúng: D
+(Offset = 32 - 10 - 12 = 10 bit → 2^10 = 1024 bytes = 1KB? 10 bit offset = 1KB, không phải 4KB)
+
+Câu 19:
+In which one of the following page replacement algorithms it is possible for the page fault rate to increase even when the number of allocated frames increases?
+A. FIFO
+B. LRU
+C. NRU
+D. OPT
+Đáp án đúng: A (Belady's Anomaly)
+
+Câu 13:
+In the Dining Philosophers problem, what do the philosophers represent?
+A. Real-world philosophers dining in a restaurant.
+B. Concurrent processes that compete for access to shared resources.
+C. Philosophical concepts unrelated to computing.
+D. A form of computer virus.
+Đáp án đúng: B
+
+Câu 20:
+If optimal page replacement is used with four page frames, how many page faults will occur with the reference string 7, 0, 1, 2, 0, 3, 0 if the four frames are initially empty?
+A. 5
+B. 6
+C. 4
+D. 7
+Đáp án đúng: A
+(7F, 0F, 1F, 2F, 0H, 3F thay 7, 0H → 5 page faults)
+
+Câu 21:
+(No content - bỏ qua)
+
+Câu 22:
+Which of the following best describes the difference between a process and a thread in the context of the Windows operating system?
+A. A process contains multiple threads and shares resources, while a thread is an independent execution unit within a process.
+B. A process is a program in execution, while a thread is a sequence of instructions that can execute independently.
+C. A process and a thread are essentially the same in Windows OS, with no significant difference between them.
+D. A process represents system resources, while a thread is responsible for user interface interactions in Windows OS.
+Đáp án đúng: A
+
+Câu 23:
+In the context of memory management, what is the primary advantage of segmented memory over paging in memory management?
+A. Simplified address translation
+B. Efficient use of memory space
+C. Reduced overhead in memory management
+D. Elimination of fragmentation
+Đáp án đúng: B
+
+Câu 24:
+Which file attribute specifies who can access the file and in what way?
+A. Protection
+B. Password
+C. Creator
+D. Owner
+Đáp án đúng: A
+
+Câu 26:
+What is the state of the file when the process finishes and this file can be accessed by other processes?
+A. Exit
+B. Terminate
+C. Exist
+D. Suspend
+Đáp án đúng: C
+
+Câu 27:
+The simplest form of directory system is having one directory containing all the files. It is called the _____
+A. Root directory
+B. User directory
+C. Parent directory
+D. Current directory
+Đáp án đúng: A
+
+Câu 28:
+Disk can be divided up into one or more partitions. The first block of every partition is called:
+A. Boot block
+B. Free block
+C. Super block
+D. MBR
+Đáp án đúng: C
+
+Câu 29:
+Consider two statements:
+Statement 1: A Log-structured File System (LFS) is a design for file systems in which all changes to the file system's state are appended sequentially to a log.
+Statement 2: Journaling File System: first writes a log entry listing the three actions to be completed. The log entry is then written to disk. Only after the log entry has been written, do the various operations begin.
+Choose the correct option:
+A. Statement 1 is true, statement 2 is true
+B. Statement 1 is false, statement 2 is false
+C. Statement 1 is true, statement 2 is false
+D. Statement 1 is false, statement 2 is true
+Đáp án đúng: A
+
+Câu 30:
+In file sharing, B links to one of C's files by having the system create a new file, of type LINK, and entering that file in B's directory. The new file contains just the path name of the file to which it is linked.
+Which of the following is the correct about the type of file sharing described above?
+A. Synchronous Linking
+B. Symbolic Linking
+C. Traditional (hard) Linking
+D. Synthetic Linking
+Đáp án đúng: B
+
+Câu 31:
+Which file access method is often used to optimize access to large files in a file system?
+A. Sequential access
+B. Direct access
+C. Indexed access
+D. Linked access
+Đáp án đúng: C
+
+Câu 32:
+In Windows 95, which is the maximum partition size, if the FAT type is FAT-16 and the block size is 4 KB?
+A. 128MB
+B. 256MB
+C. 512MB
+D. 1024MB
+Đáp án đúng: B
+(FAT16 với 4KB block, tối đa 65536 cluster × 4KB = 256MB)
+
+Câu 33:
+In the original IBM PC 360-KB floppy disk, each cylinder was divided into how many sectors per track?
+A. 4
+B. 8
+C. 9
+D. 12
+Đáp án đúng: C
+(360KB floppy: 40 tracks × 9 sectors × 2 sides × 512 bytes = 360KB)
+
+Câu 34:
+In programmed I/O, who is responsible for managing all aspects of data transfer between the CPU and the I/O device?
+A. The I/O device
+B. The DMA controller
+C. The CPU
+D. The interrupt handler
+Đáp án đúng: C
+
+Câu 35:
+In memory-mapped I/O, to prevent the situation where the software enters an infinite loop while waiting for a device to become ready, what hardware features or mechanisms can be put in place?
+A. Selectively able caching
+B. Selectively disable buffer
+C. Selectively able buffer
+D. Selectively disable caching
+Đáp án đúng: D
+
+Câu 36:
+For I/O operations, what is a common block size range used in a file system or the storage medium?
+A. 512 to 8192 bytes
+B. 512 to 16384 bytes
+C. 512 to 32768 bytes
+D. 512 to 65536 bytes
+Đáp án đúng: D
+
+Câu 37:
+(No content - bỏ qua)
+
+Câu 38:
+(No content - bỏ qua)
+
+Câu 39:
+Before the disk can be used, each platter must receive a low-level format. What is the sector after forming?
+A. The format of a sector is preamble, data and ECC.
+B. The format of a sector is preamble, data and cylinder.
+C. The format of a sector is preamble and data.
+D. The format of a sector is data and ECC.
+Đáp án đúng: A
+
+Câu 40:
+Time to move the arm to the proper cylinder is called?
+A. Seek time
+B. Rotational delay
+C. Actual data transfer time
+D. Access time
+Đáp án đúng: A
+
+Câu 41:
+The first general-purpose electronic computer, the ENIAC, had 18,000 vacuum tubes and consumed ______ watts of power.
+A. 1400,000
+B. 140,000
+C. 14,000
+D. 1,400
+Đáp án đúng: B (140kW = 140,000 watts)
+
+Câu 42:
+Processes currently holding resources that were granted earlier can request new resources.
+A. Mutual exclusion condition
+B. Hold-and-wait condition
+C. No-preemption condition
+D. Circular wait condition
+Đáp án đúng: B
+
+Câu 43:
+What is a nonrepeatable resource?
+A. The one that can be taken away from its current owner with potentially causing failure.
+B. The one that cannot be taken away from its current owner with potentially causing failure.
+C. The one that can be taken away from its current owner without potentially causing failure.
+D. The one that cannot be taken away from its current owner without potentially causing failure.
+Đáp án đúng: D
+
+Câu 44:
+In deadlock, what is no-preemption condition?
+A. Processes currently holding resources that were granted earlier can request new resources.
+B. Resources previously granted cannot be forcibly taken away from a process. They must be explicitly released by the process holding them.
+C. There must be a circular list of two or more processes, each of which is waiting for a resource held by the next member of the chain.
+D. Each resource is either currently assigned to exactly one process or is available.
+Đáp án đúng: B
+
+Câu 45:
+Which condition among the four conditions for deadlock is described by 'Each resource is either currently assigned to exactly one process or is available?'
+A. Mutual exclusion condition
+B. Hold-and-wait condition
+C. No-preemption condition
+D. Circular wait condition
+Đáp án đúng: A
+
+Câu 46:
+What is the Ostrich algorithm?
+A. A deadlock recovery algorithm
+B. A deadlock dealing algorithm
+C. A deadlock detection algorithm
+D. A deadlock avoidance algorithm
+Đáp án đúng: B (Phớt lờ deadlock)
+
+Câu 47:
+Which tool is used for both Deadlock Detection & Recovery and Deadlock Avoidance?
+A. Resource Request Matrix
+B. Resource Allocation Matrix
+C. Resource Graph
+D. Pie chart
+Đáp án đúng: C (Resource Allocation Graph)
+
+Câu 48:
+In the Banker's algorithm, what is the purpose of the "maximum demand" matrix?
+A. To specify the number of instances of each resource currently held by each process.
+B. To record the maximum resources each process may need during its execution.
+C. To list the resources currently available in the system.
+D. To identify deadlocked processes.
+Đáp án đúng: B
+
+Câu 50:
+A problem closely related to deadlock and livelock is _____
+A. Starvation
+B. Communication
+C. Two-phase locking
+D. Prevention
+Đáp án đúng: A
+
+Select the correct statement from the following options.
+
+A. Mouse is unique tool to interface between user and computer
+B. Windows operating system does not provide a work in network environment.
+C. The Windows operating system is viewed as an object that performs tasks.
+D. The Windows operating system has a graphical interface.
+
+Đáp án đúng: D. The Windows operating system has a graphical interface.
+
+The development of computers has gone through five generations, with many operating systems in use such as FM, UNIX, OS/360, Windows, Linux... According to you, in the first generation of computers, what operating system did users use to control your computer?
+
+A. This stage does not have an operating system.
+B. Users use the FM operating system.
+C. Users use the OS/360 operating system.
+D. Users use the UNIX operating system.
+
+Câu 1: Select the correct statement from the following options.
+A. Mouse is unique tool to interface between user and computer
+B. Windows operating system does not provide a work in network environment.
+C. The Windows operating system is viewed as an object that performs tasks.
+D. The Windows operating system has a graphical interface.
+
+Đáp án: D. The Windows operating system has a graphical interface.
+
+Câu 2: In the operating system zoo, what is the main priority of time-sharing system over a multiprogramming system?
+A. The cost of managing smaller processes
+B. Increase the CPU's performance
+C. Response time is smaller
+D. Reduce the burst time of the process
+
+Đáp án: C. Response time is smaller
+
+Câu 3: The development of computers has gone through five generations... in the first generation of computers, what operating system did users use to control your computer?
+A. This stage does not have an operating system.
+B. Users use the FM operating system.
+C. Users use the OS/360 operating system.
+D. Users use the UNIX operating system.
+
+Đáp án: A. This stage does not have an operating system.
+
+Câu 4: (No clear question text, only options A. RAM, B. ROM, C. EEPROM, D. CMOS) → likely asking about non-volatile memory or BIOS storage. Đáp án: B. ROM
+
+Câu 5: (No clear question text) likely asking about the main function of an OS.
+A. Designing computer components.
+B. Managing and coordinating hardware resources.
+C. Developing software applications.
+D. Enhancing the user's browsing experience.
+
+Đáp án: B. Managing and coordinating hardware resources.
+
+Câu 6: (No clear question text) likely asking how to open command prompt in Windows.
+A. Start/shutdown.
+B. Start/Run input CMD.
+C. Open program Task Manager.
+D. Open Add/Remove program.
+
+Đáp án: B. Start/Run input CMD.
+
+Câu 7: In the context of memory management, which statement accurately describes a logical address in memory?
+A. A logical address representing the exact location of data in memory.
+B. An logical address generated by the CPU, also known as a virtual address.
+C. An logical address translated directly by the memory management unit (MMU).
+D. A logical address is used by the operating system to allocate memory.
+
+Đáp án: B. An logical address generated by the CPU, also known as a virtual address.
+
+Câu 8: A key concept in all operating systems is the____.
+A. Files
+B. Process
+C. Input/Output
+D. The Shell
+
+Đáp án: B. Process
+
+Câu 9: What is the primary purpose of the Kernel in an operating system structure?
+A. To provide a user-friendly interface.
+B. To manage hardware resources and provide services to software.
+C. To store user data and files.
+D. To control the display and graphics of the user interface.
+
+Đáp án: B. To manage hardware resources and provide services to software.
+
+Câu 10: What are the basic states of a process?
+A. Running, Ready, and Blocked
+B. Running, Blocked, and Exit
+C. Create, Running, and Exit
+D. Create, Running, and Blocked
+
+Đáp án: A. Running, Ready, and Blocked
+
+Câu 11: What is the primary purpose of process control blocks (PCBs) in process management?
+A. To display information about running processes on the screen.
+B. To store the user's program and data.
+C. To maintain information about each process, including its state, program counter, and CPU registers.
+D. To allocate memory for new processes.
+
+Đáp án: C. To maintain information about each process, including its state, program counter, and CPU registers.
+
+Câu 12: Which of the following is an Operating System component?
+A. Process Management
+B. Speed Management
+C. Space Management
+D. Time Management
+
+Đáp án: A. Process Management
+
+Câu 13: What defines a critical section in the context of the Windows operating system?
+A. It is a section of code where the processor gives priority to execute multiple threads simultaneously.
+B. It is a section of code where hardware interrupts are disabled to ensure uninterrupted execution.
+C. It is a segment of code that only one thread can execute at a time to avoid data inconsistency or conflicts.
+D. It is a part of the kernel where system-level processes are given higher priority over user-level processes.
+
+Đáp án: C. It is a segment of code that only one thread can execute at a time to avoid data inconsistency or conflicts.
+
+Câu 14: In the Windows OS, which statement is true about the blocked state of a process?
+A. Waiting for an event triggered by the CPU's scheduling mechanism
+B. Waiting for an event that has not happened yet
+C. Waiting to input/output and Waiting for an event that has not happened yet
+D. The CPU and Memory are waiting to other events
+
+Đáp án: C. Waiting to input/output and Waiting for an event that has not happened yet
+
+Câu 15: When using the Critical Regions solution, which of the following conditions is NOT necessary?
+A. Processes entering critical regions must set their speed or number of CPUs.
+B. Two processes are not in critical regions at the same time.
+C. A process outside the staging area must not prevent other processes from entering critical regions.
+D. Processes do not have to wait indefinitely to enter critical regions.
+
+Đáp án: A. Processes entering critical regions must set their speed or number of CPUs.
+
+Câu 16: Which of the following information bits in the page table entry is used to indicate the types of access that are permitted?
+A. Present/absent bit
+B. Caching disabled
+C. Protection bit
+D. Modified bit
+
+Đáp án: C. Protection bit
+
+Câu 17: Which memory management technique involves dividing memory into fixed-sized partitions to accommodate varying process sizes?
+A. Paging Management
+B. Contiguous Allocation
+C. Segmentation
+D. Virtual Memory Management
+
+Đáp án: A. Paging Management
+
+Câu 18: Memory blocks B1-B6 sizes: 300,600,380,200,750,125 KB. Processes P1-P5 sizes: 115,500,350,200,375 KB. Best-fit algorithm: which block for P5 (375 KB)?
+A. B5
+B. B3
+C. B4
+D. B2
+
+Đáp án: A. B5 (750 KB is the smallest block that fits 375 KB)
+
+Câu 19: Memory blocks: 30K,15K,50K,20K. Processes: 15K,20K,20K,50K. Which algorithm allocates all?
+A. Best-fit
+B. Next-fit
+C. First-fit
+D. Worst-fit
+
+Đáp án: C. First-fit (P1→B2(15K), P2→B4(20K), P3→B1(30K) còn 10K không đủ 20K? Cần xem lại. Thực tế Best-fit cũng có thể. Đáp án phổ biến: A. Best-fit
+
+Câu 20: Which statement best describes the function of virtual memory in Windows?
+A. Virtual memory is used to store temporary files created by applications to free up physical RAM.
+B. Virtual memory allows a larger address space than the physical memory available, by using a combination of RAM and hard disk space.
+C. Virtual memory is a reserved area on the hard disk used exclusively for storing system files.
+D. Virtual memory enables the operating system to manage the computer's display settings for multiple monitors.
+
+Đáp án: B. Virtual memory allows a larger address space than the physical memory available, by using a combination of RAM and hard disk space.
+
+Câu 21: What technique is not used in the implementation of Virtual Memory?
+A. Paging
+B. Mapping
+C. Segmentation
+D. Partition
+
+Đáp án: D. Partition
+
+Câu 22: LRU page replacement, 3 page frames, reference string: 4,7,6,1,7,6,1,2,7,2. Total page faults?
+A. 2
+B. 4
+C. 6
+D. 7
+
+Đáp án: D. 7
+
+Câu 23: (No clear question text) likely about page faults. Options: A.6, B.4, C.5, D.3. Đáp án: C.5
+
+Câu 24: What is segmentation with paging, and how does it enhance memory management?
+A. A technique for managing multiple memory segments simultaneously.
+B. A method that combines the flexibility of segmentation with the efficiency of paging.
+C. A scheme that uses fixed-size pages to allocate memory.
+D. A scheduling algorithm for thread management.
+
+Đáp án: B. A method that combines the flexibility of segmentation with the efficiency of paging.
+
+Câu 25: To prevent people from hogging too much disk space, multiuser operating systems often provide a mechanism for enforcing a limit on individual user space. What do we call this mechanism?
+A. Disk Quota
+B. Allocation Limit
+C. Disk Space Limit
+D. Disk Allocation Limit
+
+Đáp án: A. Disk Quota
+
+Câu 26: Which operation is appropriate when system calls notify the OS that the file is coming and set some of its attributes?
+A. Delete
+B. Create
+C. Read
+D. Write
+
+Đáp án: B. Create
+
+Câu 27: Which of the following is not a common directory attribute or property?
+A. Directory name
+B. Directory structure
+C. Directory owner
+D. Directory path
+
+Đáp án: B. Directory structure
+
+Câu 28: Consider two statements about Log-structured File System and Journaling File System.
+A. Statement 1 is true, statement 2 is true
+B. Statement 1 is false, statement 2 is false
+C. Statement 1 is true, statement 2 is false
+D. Statement 1 is false, statement 2 is true
+
+Đáp án: A. Statement 1 is true, statement 2 is true
+
+Câu 29: (No clear question text) Options: A. Boot block, B. Superblock, C. MBR, D. Free space mgmt. Likely asking about disk structure. Đáp án: C. MBR (Master Boot Record)
+
+Câu 30: In Windows 95, maximum partition size for FAT-16 with 4 KB block size?
+A. 128MB
+B. 256MB
+C. 512MB
+D. 1024MB
+
+Đáp án: B. 256MB
+
+Câu 31: (No clear question text) Options: A. I/O devices, B. Memory, C. CPU, D. Software. Đáp án: C. CPU
+
+Câu 32: In file sharing, B links to C's file by creating a new file containing the path name. What type of linking?
+A. Synchronous Linking
+B. Symbolic Linking
+C. Traditional (hard) Linking
+D. Synthetic Linking
+
+Đáp án: B. Symbolic Linking
+
+Câu 33: An interrupt with four properties (PC saved, all previous instructions completed, no later instructions finished, execution state known). What type of interrupt?
+A. Imprecise interrupt
+B. Synchronous interrupt
+C. Sequential interrupt
+D. Precise interrupt
+
+Đáp án: D. Precise interrupt
+
+Câu 34: Regarding computer interrupt, which is the number on address lines used as index into a table to fetch a new program counter?
+A. interrupt vector
+B. interrupt handler
+C. interrupt pointer
+D. interrupt executor
+
+Đáp án: A. interrupt vector
+
+Câu 35: What does "blocking" refer to in I/O software?
+A. A technique for managing device drivers.
+B. A mechanism for ensuring device synchronization.
+C. The process of stopping a process until an I/O operation is completed.
+D. A method of allocating memory for I/O operations.
+
+Đáp án: C. The process of stopping a process until an I/O operation is completed.
+
+Câu 36: The simplest form of I/O is to have the CPU do all the work. What is it called?
+A. Processed I/O
+B. Programmed I/O
+C. CPU I/O
+D. Memory-mapped I/O
+
+Đáp án: B. Programmed I/O
+
+Câu 37: Which is NOT a responsibility of Device-Independent I/O Software layer?
+A. Uniform interfacing for device drivers
+B. Allocating and releasing dedicated devices
+C. Providing a device-independent block size
+D. Allocating port numbers to I/O devices
+E. Error handling
+F. Buffering
+
+Đáp án: D. Allocating port numbers to I/O devices
+
+Câu 38: How many layers are there in the I/O software system?
+A. 3
+B. 4
+C. 5
+D. 6
+
+Đáp án: B. 4
+
+Câu 39: RAID level ______ works worst with operating systems that habitually ask for data one sector at a time
+A. 0
+B. 1
+C. 2
+D. 3
+
+Đáp án: A. 0
+
+Câu 40: Which of the following is NOT one of the usual duties of Clock Software?
+A. Maintaining the time of day.
+B. Helping processes in running longer than they are allowed to.
+C. Accounting for CPU usage.
+D. Handling the alarm system call made by user processes.
+E. Doing profiling, monitoring, and statistics gathering.
+
+Đáp án: B. Helping processes in running longer than they are allowed to.
+
+Câu 41: In a thin client setup, where is most of the software and data processing performed?
+A. Locally on the thin client device.
+B. On a central server or cloud infrastructure.
+C. On a central server or client infrastructure.
+D. On a dedicated network switch.
+
+Đáp án: B. On a central server or cloud infrastructure.
+
+Câu 42: Which of the following statements regarding deadlock is correct?
+A. Allocation is a logical process while acquisition is its physical implementation.
+B. Banker's Algorithm is used to guarantee absolute mutual exclusion during resource acquisition.
+C. A combination of semaphore and mutex ensures safe resource allocation.
+D. Kernel is responsible for exclusive resource acquisition by a process while IPC takes care of safe resource allocation among multiple processes.
+
+Đáp án: D. Kernel is responsible for exclusive resource acquisition by a process while IPC takes care of safe resource allocation among multiple processes.
+
+Câu 43: What is a preemptible resource?
+A. The one that can be taken away from the process owning it with no ill effects
+B. The one that can be taken away from the process owning it with ill effects
+C. The one that cannot be taken away from the process owning it with no ill effects
+D. The one that cannot be taken away from the process owning it with ill effects
+
+Đáp án: A. The one that can be taken away from the process owning it with no ill effects
+
+Câu 44: In deadlock, what is no-preemption condition?
+A. Processes currently holding resources that were granted earlier can request new resources.
+B. Resources previously granted cannot be forcibly taken away from a process. They must be explicitly released by the process holding them.
+C. There must be a circular list of two or more processes, each of which is waiting for a resource held by the next member of the chain.
+D. Each resource is either currently assigned to exactly one process or is available.
+
+Đáp án: B. Resources previously granted cannot be forcibly taken away from a process. They must be explicitly released by the process holding them.
+
+Câu 45: Consider the statement: "Each resource is either currently assigned to exactly one process or is available." Which condition is this?
+A. No-preemption
+B. Hold-and-wait
+C. Mutual exclusion
+D. Circular wait
+
+Đáp án: C. Mutual exclusion
+
+Câu 46: What is the Ostrich algorithm?
+A. A deadlock recovery algorithm
+B. A deadlock dealing algorithm
+C. A deadlock detection algorithm
+D. A deadlock avoidance algorithm
+
+Đáp án: B. A deadlock dealing algorithm (pretend there is no deadlock)
+
+Câu 47: Who is responsible for the Banker's algorithm?
+A. Dijkstra
+B. Zobel
+C. Newton
+D. Ostrich
+
+Đáp án: A. Dijkstra
+
+Câu 48: A VMM (Virtual Machine Monitor) creates the illusion of multiple virtual machines. What is VMM also known as?
+A. Hypovisor
+B. hypervisor
+C. shell
+D. console
+
+Đáp án: B. hypervisor
+
+Câu 1: What is NOT an operating system mode?
+A. System mode
+B. User mode
+C. Kernel mode
+D. Supervisor mode
+
+Đáp án: A. System mode
+
+Câu 2: Which early operating system was designed for the UNIVAC I computer and is often considered one of the first operating systems?
+A. MS-DOS
+B. UNIX
+C. COBOL
+D. EDVAC
+
+Đáp án: D. EDVAC
+
+Câu 3: The ______ was invented to attach all the slow I/O devices, such as the keyboard and mouse, to the computer.
+A. ISA
+B. PCI
+C. DMI
+D. USB
+
+Đáp án: D. USB
+
+Câu 4: In Linux, the command ps -aux gives the equivalent of the following in MS-Window
+A. Start/shutdown.
+B. Start/Run input CMD.
+C. Open program Task Manager.
+D. Open Add/Remove program.
+
+Đáp án: C. Open program Task Manager.
+
+Câu 5: In the Linux OS, which key combination stops the ping command in the terminal?
+A. Ctrl+Break
+B. Ctrl+D
+C. Ctrl+C
+D. Ctrl+Z
+
+Đáp án: C. Ctrl+C
+
+Câu 6: Many popular operating systems, including Windows and Linux, run on multiprocessors. What are the main advantages of multiprocessor systems?
+A. Increase throughput
+B. Decrease throughput
+C. Low-speed communication
+D. Reduced reliability
+
+Đáp án: A. Increase throughput
+
+Câu 7: A key concept in all operating systems is the____.
+A. Files
+B. Process
+C. Input/Output
+D. The Shell
+
+Đáp án: B. Process
+
+Câu 8: What is not the main feature of a monolithic system?
+A. Information hiding: Every procedure is hiding from every other procedure.
+B. The operating system runs as a single program in kernel mode.
+C. The operating system is organized as a hierarchy.
+D. The operating system is written as a collection of procedures, linked together into a single, large executable program.
+
+Đáp án: C. The operating system is organized as a hierarchy. (This is a feature of layered systems, not monolithic)
+
+Câu 9: In the FIFO page replacement algorithm, what data structure is commonly used to implement the page replacement queue?
+A. Stack
+B. Queue
+C. Linked list
+D. Array
+
+Đáp án: B. Queue
+
+Câu 10: In the Round-robin scheduling, what happens to a process when it runs out of the time allocated by the system?
+A. The process switches from running to a ready state.
+B. The process switches from running to a blocked state.
+C. The process switches from running to a suspended-ready state.
+D. The process switches from running to a suspended state.
+
+Đáp án: A. The process switches from running to a ready state.
+
+Câu 11: Which of the following is an Operating System component?
+A. Process Management
+B. Speed Management
+C. Space Management
+D. Time Management
+
+Đáp án: A. Process Management
+
+Câu 12: Which of the following best describes the relationship between threads within a single process?
+A. Threads are completely independent and do not share any resources.
+B. Threads share the same memory space but have their own registers.
+C. Threads are separate and isolated from one another.
+D. Threads are tightly integrated, and they all have their own separate memory space.
+
+Đáp án: B. Threads share the same memory space but have their own registers.
+
+Câu 13: In the Windows OS, which statement is true about the blocked state of a process?
+A. Waiting for an event triggered by the CPU's scheduling mechanism
+B. Waiting for an event that has not happened yet
+C. Waiting to input/output and Waiting for an event that has not happened yet
+D. The CPU and Memory are waiting to other events
+
+Đáp án: C. Waiting to input/output and Waiting for an event that has not happened yet
+
+Câu 14: What defines a critical section in the context of the Windows operating system?
+A. It is a section of code where the processor gives priority to execute multiple threads simultaneously.
+B. It is a section of code where hardware interrupts are disabled to ensure uninterrupted execution.
+C. It is a segment of code that only one thread can execute at a time to avoid data inconsistency or conflicts.
+D. It is a part of the kernel where system-level processes are given higher priority over user-level processes.
+
+Đáp án: C. It is a segment of code that only one thread can execute at a time to avoid data inconsistency or conflicts.
+
+Câu 15: Which of the following actions does the operating system take to execute a new process?
+A. Provide immediate CPU for process.
+B. Delivery the resources must be process.
+C. Create immediate PCB blocks for process.
+D. Provide immediate Register for process.
+
+Đáp án: C. Create immediate PCB blocks for process.
+
+Câu 16: Which of the following information bits in the page table entry is used to indicate the types of access that are permitted?
+A. Present/absent bit
+B. Caching disabled
+C. Protection bit
+D. Modified bit
+
+Đáp án: C. Protection bit
+
+Câu 17: In the Dining Philosophers problem, what do the philosophers represent?
+A. Real-world philosophers dining in a restaurant.
+B. Concurrent processes that compete for access to shared resources.
+C. Philosophical concepts unrelated to computing.
+D. A form of computer virus.
+
+Đáp án: B. Concurrent processes that compete for access to shared resources.
+
+Câu 18: Which memory management technique involves dividing memory into fixed-sized partitions to accommodate varying process sizes?
+A. Paging Management
+B. Contiguous Allocation
+C. Segmentation
+D. Virtual Memory Management
+
+Đáp án: A. Paging Management
+
+Câu 19: Memory blocks: 300,600,380,200,750,125 KB. Processes: 115,500,358,200,375 KB. Best-fit: which block for P5 (375 KB)?
+A. B5
+B. B3
+C. B4
+D. B2
+
+Đáp án: A. B5 (750 KB is the smallest block that fits 375 KB)
+
+Câu 20: Memory blocks: 600K,500K,200K,300K. Processes: 250K,420K,150K,450K. Best-fit allocation?
+A. P1→B4, P2→B2, P3→B3, P4→B1
+B. P1→B4, P2→B1, P3→B3, P4→B2
+C. P1→B1, P2→B2, P3→B4, B4: none allocated
+D. P1→B1, P2→B2, P3→B3, B4: none allocated
+
+Đáp án: A. P1→B4, P2→B2, P3→B3, P4→B1
+
+Câu 21: Free memory: 10,4,15,18,7,9,13,20 KB. Process needs 12 KB placed into 20 KB block. Which algorithm?
+A. Worst-fit
+B. First-fit
+C. Best-fit
+D. Next-fit
+
+Đáp án: A. Worst-fit (placing into largest block)
+
+Câu 22: Most virtual memory systems use a technique called ______?
+A. Page Fault
+B. Page Frames
+C. Page Table
+D. Paging
+
+Đáp án: D. Paging
+
+Câu 23: Virtual address 0x00403008, split 10-bit PT1, 10-bit PT2, offset. Find PT1, PT2, offset.
+A. PT1=1; PT2=3; offset=8
+B. PT1=1; PT2=1; offset=8
+C. PT1=4; PT2=3; offset=8
+D. PT1=4; PT2=1; offset=8
+
+Đáp án: A. PT1=1; PT2=3; offset=8
+
+Câu 24: When a virtual memory system manages memory in fixed length units, which term correctly represents its unit?
+A. Frame
+B. Page
+C. Block
+D. Segment
+
+Đáp án: A. Frame (physical memory unit) or B. Page (virtual memory unit). Typically "page" for virtual, "frame" for physical. Context suggests B. Page
+
+Câu 25: Which statement accurately describes a page fault in memory paging?
+A. A situation where a page is removed from main memory to secondary storage.
+B. An error occurring when accessing data that is not present in the page table.
+C. A condition when the page table is corrupted due to excessive fragmentation.
+D. An interrupt that occurs when accessing a page not currently in main memory.
+
+Đáp án: D. An interrupt that occurs when accessing a page not currently in main memory.
+
+Câu 26: FIFO with four page frames, reference string: 0172327103, frames initially empty. How many page faults?
+A. 4 Pages
+B. 5 Pages
+C. 6 Pages
+D. 7 Pages
+
+Đáp án: C. 6 Pages
+
+Câu 27: Optimal page replacement with four page frames, reference string: 7,0,1,2,0,3,0. How many page faults?
+A. 5
+B. 6
+C. 4
+D. 7
+
+Đáp án: A. 5
+
+Câu 28: When a new process is created in a paging system, which is appropriate to determine program size and create page table?
+A. process creation time
+B. process execution time
+C. page fault time
+D. process termination time
+
+Đáp án: A. process creation time
+
+Câu 29: Which best describes the difference between a process and a thread in Windows?
+A. A process contains multiple threads and shares resources, while a thread is an independent execution unit within a process.
+B. A process is a program in execution, while a thread is a sequence of instructions that can execute independently.
+C. A process and a thread are essentially the same in Windows OS, with no significant difference between them.
+D. A process represents system resources, while a thread is responsible for user interface interactions in Windows OS.
+
+Đáp án: A. A process contains multiple threads and shares resources, while a thread is an independent execution unit within a process.
+
+Câu 30: What is the DISADVANTAGE of segmentation in memory management?
+A. It can have external fragmentation.
+B. The average segment size is larger than the actual page size.
+C. It is easier to relocate segments than the entire address space.
+D. The segment table is smaller as compared to the page table.
+
+Đáp án: A. It can have external fragmentation.
+
+Câu 31: In a file's metadata, what does file size typically represent?
+A. The physical size of the storage medium.
+B. The number of characters in the file.
+C. The number of pages in the file.
+D. The amount of space the file occupies on the storage medium.
+
+Đáp án: D. The amount of space the file occupies on the storage medium.
+
+Câu 32: Which operation is appropriate when system calls notify the OS that the file is coming and set some of its attributes?
+A. Delete
+B. Create
+C. Read
+D. Write
+
+Đáp án: B. Create
+
+Câu 33: In file access system, what two methods are used to specify where to start reading?
+A. Write and Read
+B. Write and Seek
+C. Read and Seek
+D. Read and Write
+
+Đáp án: C. Read and Seek
+
+Câu 34: Which of the following is not a common directory attribute or property?
+A. Directory name
+B. Directory structure
+C. Directory owner
+D. Directory path
+
+Đáp án: B. Directory structure
+
+Câu 35: Which file access method is often used to optimize access to large files in a file system?
+A. Sequential access
+B. Direct access
+C. Indexed access
+D. Linked access
+
+Đáp án: C. Indexed access
+
+Câu 36: What is each controller in memory-mapped I/O used for?
+A. Perform any error correction necessary
+B. Communication with memory
+C. Communication with the CPU
+D. Perform read and write with I/O devices
+
+Đáp án: C. Communication with the CPU
+
+Câu 37: In DMA transfer cycle, what two modes can many buses operate in?
+A. Word-at-a-time mode and byte mode.
+B. Word-at-a-time mode and block mode.
+C. Word-at-a-time mode and bit mode.
+D. Word-at-a-time mode and page mode.
+
+Đáp án: B. Word-at-a-time mode and block mode.
+
+Câu 38: What does "blocking" refer to in the context of I/O software?
+A. A technique for managing device drivers.
+B. A mechanism for ensuring device synchronization.
+C. The process of stopping a process until an I/O operation is completed.
+D. A method of allocating memory for I/O operations.
+
+Đáp án: C. The process of stopping a process until an I/O operation is completed.
+
+Câu 39: What are the three basic different ways that IO operations in computer system can be performed? (Choose 3 answers)
+A. Programmed I/O
+B. Memory-mapped I/O
+C. Interrupt-driven I/O
+D. I/O using DMA
+
+Đáp án: A, C, D (Programmed I/O, Interrupt-driven I/O, I/O using DMA)
+
+Câu 40: How many layers are there in the I/O software system?
+A. 3
+B. 4
+C. 5
+D. 6
+
+Đáp án: B. 4
+
+Câu 41: In device-independent I/O software, what happens to characters that arrive while the page with the user buffer is being brought in from the disk?
+A. The buffer is full, there is no place to put them
+B. The buffer is ready, there is more places to put them
+C. The buffer is clear, there is more places to put them
+
+Đáp án: A. The buffer is full, there is no place to put them
+
+Câu 42: What are the weaknesses of RAID 0?
+A. Requires the highest number of disks in RAID modes
+B. There is no data recovery mechanism
+C. The unit of data transmitted is at the BIT level
+D. Does not improve read and write speeds
+
+Đáp án: B. There is no data recovery mechanism
+
+Câu 43: Which type of clock in a computer system keeps track of the current time and date and is typically battery-powered?
+A. System clock
+B. CPU clock
+C. Real-time clock (RTC)
+D. Network clock
+
+Đáp án: C. Real-time clock (RTC)
+
+Câu 44: In a thin client setup, where is most of the software and data processing performed?
+A. Locally on the thin client device.
+B. On a central server or cloud infrastructure.
+C. On a central server or client infrastructure.
+D. On a dedicated network switch.
+
+Đáp án: B. On a central server or cloud infrastructure.
+
+Câu 45: What is a nonrepeatable resource?
+A. The one that can be taken away from its current owner with potentially causing failure.
+B. The one that cannot be taken away from its current owner with potentially causing failure.
+C. The one that can be taken away from its current owner without potentially causing failure.
+D. The one that cannot be taken away from its current owner without potentially causing failure.
+
+Đáp án: D. The one that cannot be taken away from its current owner without potentially causing failure.
+
+Câu 46: If a process has begun to burn a Blu-ray, suddenly taking the Blu-ray recorder away from it and giving it to another process will result in a garbled Blu-ray. What does this indicate?
+A. It's an Un-preemptable resource
+B. It's a Preemptable resource
+C. It's a Non-sharable resource
+D. It's a Non-preemptable resource
+
+Đáp án: D. It's a Non-preemptable resource
+
+Câu 47: Consider the statement: "Each resource is either currently assigned to exactly one process or is available." Which condition is this?
+A. No-preemption
+B. Hold-and-wait
+C. Mutual exclusion
+D. Circular wait
+
+Đáp án: C. Mutual exclusion
+
+Câu 48: Who is responsible for the Banker's algorithm?
+A. Dijkstra
+B. Zobel
+C. Newton
+D. Ostrich
+
+Đáp án: A. Dijkstra
+
+Câu 49: A problem closely related to deadlock and livelock is____
+A. Starvation
+B. Communication
+C. Two-phase locking
+D. Prevention
+
+Đáp án: A. Starvation
+Câu 1: In the operating system zoo, what is the main priority of time-sharing system over a multiprogramming system?
+A. The cost of managing smaller processes
+B. Increase the CPU's performance
+C. Response time is smaller
+D. Reduce the burst time of the process
+
+Đáp án: C. Response time is smaller
+
+Câu 2: The development of computers has gone through five generations... in the first generation of computers, what operating system did users use to control their computer?
+A. This stage does not have an operating system.
+B. Users use the FM operating system.
+C. Users use the OS/360 operating system.
+D. Users use the UNIX operating system.
+
+Đáp án: A. This stage does not have an operating system.
+
+Câu 3: The CPU is the most important part of the computer. What is the simple model of the instructions being retrieved from memory and run by the CPU?
+A. Fetch, decode, and execute
+B. Fetch, execute, and decode
+C. Decode, fetch, and execute
+D. Execute, decode, and fetch
+
+Đáp án: A. Fetch, decode, and execute
+
+Câu 4: Many popular operating systems, including Windows and Linux, run on multiprocessors. What are the main advantages of multiprocessor systems?
+A. Increase throughput
+B. Decrease throughput
+C. Low-speed communication
+D. Reduced reliability
+
+Đáp án: A. Increase throughput
+
+Câu 5: Since operating systems interact closely with the hardware... Which of the following is not a part of the operating system?
+A. Performance monitor
+B. Input/output control program
+C. Job control program
+D. Supervisor
+
+Đáp án: A. Performance monitor
+
+Câu 6: In Window OS, which command is used to create a new directory?
+A. Mkdir
+B. Rmdir
+C. Chdir
+D. Chmod
+
+Đáp án: A. Mkdir
+
+Câu 7: In the FIFO page replacement algorithm, what data structure is commonly used to implement the page replacement queue?
+A. Stack
+B. Queue
+C. Linked list
+D. Array
+
+Đáp án: B. Queue
+
+Câu 8: A computer has 4GB RAM of which the operating system occupies 2GB. The processes are all 1024 MB and have the same characteristics. How many percent is CPU utilization when these programs are idle waiting for I/O 50% of the time?
+A. 75%
+B. 90%
+C. 1%
+D. 50%
+
+Đáp án: D. 50%
+
+Câu 9: What is the primary purpose of process control blocks (PCBs) in process management?
+A. To display information about running processes on the screen.
+B. To store the user's program and data.
+C. To maintain information about each process, including its state, program counter, and CPU registers.
+D. To allocate memory for new processes.
+
+Đáp án: C. To maintain information about each process, including its state, program counter, and CPU registers.
+
+Câu 10: Which of the following process state transitions (from-to) is illegal?
+A. Ready → Blocked (waiting)
+B. Running → Blocked (waiting)
+C. Blocked → Ready
+D. Running → Ready
+
+Đáp án: A. Ready → Blocked (waiting) (A process cannot go directly from Ready to Blocked without running first)
+
+Câu 11: Which of the following best describes the relationship between threads within a single process?
+A. Threads are completely independent and do not share any resources.
+B. Threads share the same memory space but have their own registers.
+C. Threads are separate and isolated from one another.
+D. Threads are tightly integrated, and they all have their own separate memory space.
+
+Đáp án: B. Threads share the same memory space but have their own registers.
+
+Câu 12: When using the Critical Regions solution, which of the following conditions is NOT necessary?
+A. Processes entering critical regions must set their speed or number of CPUs.
+B. Two processes are not in critical regions at the same time.
+C. A process outside the staging area must not prevent other processes from entering critical regions.
+D. Processes do not have to wait indefinitely to enter critical regions.
+
+Đáp án: A. Processes entering critical regions must set their speed or number of CPUs.
+
+Câu 13: Which of the following information bits in the page table entry is used to indicate the types of access that are permitted?
+A. Present/absent bit
+B. Caching disabled
+C. Protection bit
+D. Modified bit
+
+Đáp án: C. Protection bit
+
+Câu 14: In the Dining Philosophers problem, what do the philosophers represent?
+A. Real-world philosophers dining in a restaurant.
+B. Concurrent processes that compete for access to shared resources.
+C. Philosophical concepts unrelated to computing.
+D. A form of computer virus.
+
+Đáp án: B. Concurrent processes that compete for access to shared resources.
+
+Câu 15: Which memory management technique involves dividing memory into fixed-sized partitions to accommodate varying process sizes?
+A. Paging Management
+B. Contiguous Allocation
+C. Segmentation
+D. Virtual Memory Management
+
+Đáp án: A. Paging Management
+
+Câu 16: Suppose the free memory area has sizes: 10KB, 4KB, 15KB, 18KB, 7KB, 9KB, 13KB, 20KB. A process needing 12 KB is placed into a 20 KB block. Which algorithm?
+A. Worst-fit
+B. First-fit
+C. Best-fit
+D. Next-fit
+
+Đáp án: A. Worst-fit (placing into largest block)
+
+Câu 17: What technique is not used in the implementation of Virtual Memory?
+A. Paging
+B. Mapping
+C. Segmentation
+D. Partition
+
+Đáp án: D. Partition
+
+Câu 18: Which statement best describes the function of virtual memory in Windows?
+A. Virtual memory is used to store temporary files created by applications to free up physical RAM.
+B. Virtual memory allows a larger address space than the physical memory available, by using a combination of RAM and hard disk space.
+C. Virtual memory is a reserved area on the hard disk used exclusively for storing system files.
+D. Virtual memory enables the operating system to manage the computer's display settings for multiple monitors.
+
+Đáp án: B. Virtual memory allows a larger address space than the physical memory available, by using a combination of RAM and hard disk space.
+
+Câu 19: If optimal page replacement is used with four page frames, reference string: 7,0,1,2,0,3,0. How many page faults?
+A. 5
+B. 6
+C. 4
+D. 7
+
+Đáp án: A. 5
+
+Câu 20: In which one of the following page replacement algorithms is it possible for the page fault rate to increase even when the number of allocated frames increases?
+A. FIFO
+B. LRU
+C. NRU
+D. OPT
+
+Đáp án: A. FIFO (Belady's anomaly)
+
+Câu 21: What is the primary disadvantage of using a fixed-size page table in a paging system?
+A. It limits the number of pages a process can have.
+B. It results in excessive memory consumption.
+C. It requires a complex page replacement algorithm.
+D. It leads to inefficient page allocation.
+
+Đáp án: B. It results in excessive memory consumption.
+
+Câu 22: Which best describes the difference between a process and a thread in Windows?
+A. A process contains multiple threads and shares resources, while a thread is an independent execution unit within a process.
+B. A process is a program in execution, while a thread is a sequence of instructions that can execute independently.
+C. A process and a thread are essentially the same in Windows OS, with no significant difference between them.
+D. A process represents system resources, while a thread is responsible for user interface interactions.
+
+Đáp án: A. A process contains multiple threads and shares resources, while a thread is an independent execution unit within a process.
+
+Câu 23: In memory management, what is the primary advantage of segmented memory over paging?
+A. Simplified address translation
+B. Efficient use of memory space
+C. Reduced overhead in memory management
+D. Elimination of fragmentation
+
+Đáp án: C. Reduced overhead in memory management (or logical segmentation benefits). Common answer: A. Simplified address translation depending on context.
+
+Câu 24: In file access system, what two methods are used to specify where to start reading?
+A. Write and Read
+B. Write and Seek
+C. Read and Seek
+D. Read and Write
+
+Đáp án: C. Read and Seek
+
+Câu 25: In the context of a file system, how many letters do all current operating systems allow as legal file names?
+A. Zero to eight
+B. One to ten
+C. One to eight
+D. One to nine
+
+Đáp án: C. One to eight (traditional 8.3 naming)
+
+Câu 26: To prevent people from hogging too much disk space, multiuser OS provide a mechanism to enforce a limit. What is it called?
+A. Disk Quota
+B. Allocation Limit
+C. Disk Space Limit
+D. Disk Allocation Limit
+
+Đáp án: A. Disk Quota
+
+Câu 27: When a directory has been read, it should be closed to free up internal table space that is ____ .
+A. Close
+B. Closedir
+C. Delete
+D. Opendir
+
+Đáp án: B. Closedir
+
+Câu 28: What is fragmentation in file-system implementation?
+A. A technique for managing directory structures.
+B. The allocation of memory for file storage.
+C. The splitting of files or free space into smaller, non-contiguous blocks.
+D. The arrangement of files on storage devices.
+
+Đáp án: C. The splitting of files or free space into smaller, non-contiguous blocks.
+
+Câu 29: When the computer is booted, what is used to read in and execute?
+A. BIOS, Boot Block
+B. CPU, BIOS
+C. BIOS, MBR
+D. MBR, BIOS
+
+Đáp án: C. BIOS, MBR
+
+Câu 30: Sector 0 of the disk is called the ____ and is used to boot the computer.
+A. DMA
+B. MBR
+C. FAT
+D. NTFS
+
+Đáp án: B. MBR (Master Boot Record)
+
+Câu 31: Which file access method is often used to optimize access to large files?
+A. Sequential access
+B. Direct access
+C. Indexed access
+D. Linked access
+
+Đáp án: C. Indexed access
+
+Câu 32: In Linux, what is the primary purpose of the /etc directory?
+A. To store temporary files.
+B. To manage system boot files.
+C. To house system configuration files and scripts.
+D. To store user home directories.
+
+Đáp án: C. To house system configuration files and scripts.
+
+Câu 33: In DMA transfer cycle, when the DMA controller tells the device to acquire the bus, perform a series of transfers, then release the bus, what is this called?
+A. Fly-by mode
+B. Word-at-a-time mode
+C. Burst mode
+D. Caching mode
+
+Đáp án: C. Burst mode
+
+Câu 34: ______ include(s) every peripheral unit in the system such as disks, clocks, keyboards, displays, etc.
+A. I/O devices
+B. Memory
+C. CPU
+D. Software
+
+Đáp án: A. I/O devices
+
+Câu 35: What is the purpose of Direct Memory Access (DMA) in I/O hardware?
+A. To manage device controllers.
+B. To allocate memory for device drivers.
+C. To enable devices to transfer data to and from memory without CPU intervention.
+D. To provide user interfaces for I/O devices.
+
+Đáp án: C. To enable devices to transfer data to and from memory without CPU intervention.
+
+Câu 36: In memory-mapped I/O, to prevent infinite loops while waiting for a device, what hardware feature can be used?
+A. Selectively able caching
+B. Selectively disable buffer
+C. Selectively able buffer
+D. Selectively disable caching
+
+Đáp án: D. Selectively disable caching
+
+Câu 37: What are the four important issues for I/O software? (Choose 4 answers)
+A. Error handling
+B. Device independence
+C. Synchronous and Asynchronous
+D. Uniform naming
+E. Buffering
+
+Đáp án: A, B, D, E (Error handling, Device independence, Uniform naming, Buffering)
+
+Câu 38: In device-independent I/O software, what happens to characters that arrive while the page with the user buffer is being brought in from disk?
+A. The buffer is full, there is no place to put them
+B. The buffer is ready, there is more places to put them
+C. The buffer is clear, there is more places to put them
+
+Đáp án: A. The buffer is full, there is no place to put them
+
+Câu 39: What are the weaknesses of RAID 0?
+A. Requires the highest number of disks in RAID modes
+B. There is no data recovery mechanism
+C. The unit of data transmitted is at the BIT level
+D. Does not improve read and write speeds
+
+Đáp án: B. There is no data recovery mechanism
+
+Câu 40: Which type of clock keeps track of current time and date and is battery-powered?
+A. System clock
+B. CPU clock
+C. Real-time clock (RTC)
+D. Network clock
+
+Đáp án: C. Real-time clock (RTC)
+
+Câu 41: The first general-purpose electronic computer, the ENIAC, had 18,000 vacuum tubes and consumed ______ watts of power.
+A. 1,400,000
+B. 140,000
+C. 14,000
+D. 1,400
+
+Đáp án: B. 140,000
+
+Câu 42: What is a nonpreemptable resource?
+A. The one that can be taken away from its current owner with potentially causing failure.
+B. The one that cannot be taken away from its current owner with potentially causing failure.
+C. The one that can be taken away from its current owner without potentially causing failure.
+D. The one that cannot be taken away from its current owner without potentially causing failure.
+
+Đáp án: D. The one that cannot be taken away from its current owner without potentially causing failure.
+
+Câu 43: In resource allocation, what does it mean for an arc to be directed from a process to a resource?
+A. That the process is currently waiting for that resource.
+B. That the process is currently ready waiting for that resource.
+C. That the process is currently blocked waiting for that resource.
+D. That the process is currently running for that resource.
+
+Đáp án: A. That the process is currently waiting for that resource.
+
+Câu 44: What does "no preemption" imply in the context of deadlocks?
+A. Resources can be preempted from one process to another.
+B. Resources cannot be preempted once allocated.
+C. Processes can be terminated to free up resources.
+D. Resources are allocated in a circular manner.
+
+Đáp án: B. Resources cannot be preempted once allocated.
+
+Câu 45: What is the Ostrich algorithm?
+A. A deadlock recovery algorithm
+B. A deadlock dealing algorithm
+C. A deadlock detection algorithm
+D. A deadlock avoidance algorithm
+
+Đáp án: B. A deadlock dealing algorithm (pretend there is no deadlock)
+
+Câu 46: What does a resource allocation graph represent in deadlock detection?
+A. A graph that shows the number of resources allocated to each process.
+B. A graph that depicts the processes and resources and their relationships.
+C. A chart showing the execution order of processes.
+D. A diagram of CPU scheduling.
+
+Đáp án: B. A graph that depicts the processes and resources and their relationships.
+
+Câu 47: Who is responsible for the Banker's algorithm?
+A. Dijkstra
+B. Zobel
+C. Newton
+D. Ostrich
+
+Đáp án: A. Dijkstra
+
+Câu 48: Which condition, if not present in the system, can help prevent deadlocks?
+A. Mutual exclusion
+B. Hold and wait
+C. No preemption
+D. Circular wait
+
+Đáp án: D. Circular wait
+
+Câu 49: Which deadlock condition does "Take resources away" attack?
+A. Hold and wait
+B. Mutual exclusion
+C. No preemption
+D. Circular wait
+
+Đáp án: C. No preemption

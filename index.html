@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSG Quiz - Ôn Luyện Hệ Điều Hành</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        /* Chapter Selection */
+        #chapterSelect {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        #chapterSelect h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .chapter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .chapter-btn {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-size: 1em;
+        }
+
+        .chapter-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            border-color: #667eea;
+        }
+
+        .chapter-title {
+            font-weight: bold;
+            font-size: 1.1em;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .chapter-count {
+            color: #667eea;
+            font-size: 0.9em;
+        }
+
+        .all-chapters-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: transform 0.2s ease;
+        }
+
+        .all-chapters-btn:hover {
+            transform: scale(1.05);
+        }
+
+        #quizContainer {
+            display: none;
+        }
+
+        .back-button {
+            margin-bottom: 20px;
+            color: white;
+            text-align: center;
+        }
+
+        .back-button button {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        .back-button button:hover {
+            background: #5a6268;
+        }
+
+        .chapter-title-display {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: white;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .quiz-card,
+        .stats-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            transition: transform 0.3s ease;
+        }
+
+        .quiz-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .question-display {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            padding: 30px;
+            color: white;
+            margin-bottom: 25px;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .question-display h2 {
+            font-size: 1.5em;
+            line-height: 1.6;
+        }
+
+        .question-number {
+            font-size: 0.9em;
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .option {
+            background: #f5f5f5;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1em;
+            text-align: left;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .option.correct {
+            background: #4caf50;
+            color: white;
+            border-color: #4caf50;
+        }
+
+        .option.incorrect {
+            background: #f44336;
+            color: white;
+            border-color: #f44336;
+        }
+
+        .answer-display {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 25px;
+            display: none;
+        }
+
+        .answer-display.show {
+            display: block;
+        }
+
+        .answer-display h4 {
+            color: #2e7d32;
+            margin-bottom: 8px;
+        }
+
+        .answer-display p {
+            color: #1b5e20;
+            line-height: 1.6;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: transform 0.2s ease;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .secondary-btn {
+            background: #6c757d;
+        }
+
+        .stats-card {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stats-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            font-size: 1.1em;
+        }
+
+        .stats-item:last-child {
+            border-bottom: none;
+        }
+
+        .stat-value {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 1.3em;
+        }
+
+        .progress-bar {
+            background: #ddd;
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            transition: width 0.3s ease;
+        }
+
+        .control-panel {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .control-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .control-group input,
+        .control-group select {
+            padding: 10px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .control-group input:focus,
+        .control-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .mode-buttons {
+            display: flex;
+            gap: 10px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            margin-bottom: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .mode-btn {
+            background: #f5f5f5;
+            color: #333;
+            border: 2px solid #ddd;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1em;
+        }
+
+        .mode-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+        }
+
+        .mode-btn:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .flashcard {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            text-align: center;
+        }
+
+        .flashcard:hover {
+            transform: scale(1.02);
+        }
+
+        .flashcard-content {
+            font-size: 1.8em;
+            line-height: 1.6;
+        }
+
+        .flashcard.flipped {
+            background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+            color: white;
+        }
+
+        #flashcardMode {
+            display: none;
+        }
+
+        #resultsMode {
+            display: none;
+        }
+
+        .results-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            text-align: center;
+        }
+
+        .results-container h2 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .score-display {
+            font-size: 3em;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .result-message {
+            font-size: 1.3em;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        @media (max-width: 900px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 OSG Quiz</h1>
+            <p>Ôn Luyện Hệ Điều Hành - Operating Systems</p>
+        </div>
+
+        <!-- Chapter Selection -->
+        <div id="chapterSelect">
+            <h2>📖 Chọn Chương Ôn Luyện</h2>
+            <div class="chapter-grid">
+                <button class="chapter-btn" onclick="selectChapter(1)">
+                    <div class="chapter-title">Chương 1: Hệ Điều Hành Cơ Bản</div>
+                    <div class="chapter-count">7 câu</div>
+                </button>
+                <button class="chapter-btn" onclick="selectChapter(2)">
+                    <div class="chapter-title">Chương 2: Quản Lý Tiến Trình</div>
+                    <div class="chapter-count">12 câu</div>
+                </button>
+                <button class="chapter-btn" onclick="selectChapter(3)">
+                    <div class="chapter-title">Chương 3: Quản Lý Bộ Nhớ</div>
+                    <div class="chapter-count">15 câu</div>
+                </button>
+                <button class="chapter-btn" onclick="selectChapter(4)">
+                    <div class="chapter-title">Chương 4: Bộ Nhớ Ảo & Phân Trang</div>
+                    <div class="chapter-count">8 câu</div>
+                </button>
+                <button class="chapter-btn" onclick="selectChapter(5)">
+                    <div class="chapter-title">Chương 5: Hệ Thống Tệp</div>
+                    <div class="chapter-count">7 câu</div>
+                </button>
+                <button class="chapter-btn" onclick="selectChapter(6)">
+                    <div class="chapter-title">Chương 6: I/O & Thiết Bị</div>
+                    <div class="chapter-count">9 câu</div>
+                </button>
+                <button class="chapter-btn" onclick="selectChapter(7)">
+                    <div class="chapter-title">Chương 7: Deadlock</div>
+                    <div class="chapter-count">12 câu</div>
+                </button>
+            </div>
+            <button class="all-chapters-btn" onclick="startAllChapters()">
+                ✓ Ôn Luyện Toàn Bộ (49 Câu)
+            </button>
+        </div>
+
+        <div id="quizContainer">
+            <div class="back-button">
+                <button onclick="backToChapter()">← Quay Lại Chọn Chương</button>
+                <span class="chapter-title-display" id="chapterTitle"></span>
+            </div>
+
+            <div class="mode-buttons">
+                <button class="mode-btn active" onclick="setMode('quiz')">Quiz Mode</button>
+                <button class="mode-btn" onclick="setMode('flashcard')">Flashcard Mode</button>
+            </div>
+
+            <div class="control-panel">
+                <div class="control-group">
+                    <input type="number" id="questionNum" placeholder="Nhập số câu" min="1">
+                    <button onclick="goToQuestion()">Đi Tới Câu</button>
+                    <button class="secondary-btn" onclick="shuffleQuestions()">Xáo Trộn</button>
+                    <button class="secondary-btn" onclick="resetQuiz()">Làm Lại</button>
+                </div>
+            </div>
+
+            <!-- Quiz Mode -->
+            <div id="quizMode" class="main-content">
+                <div class="quiz-card">
+                    <div class="question-number" id="questionCounter">Câu 1/49</div>
+                    <div class="question-display">
+                        <h2 id="questionText">Loading...</h2>
+                    </div>
+                    <div class="options" id="optionsContainer"></div>
+                    <div class="answer-display" id="answerDisplay">
+                        <h4>✓ Đáp án đúng:</h4>
+                        <p id="answerText"></p>
+                    </div>
+                    <div class="button-group">
+                        <button class="secondary-btn" onclick="previousQuestion()">← Trước</button>
+                        <button onclick="showAnswer()">Xem Đáp Án</button>
+                        <button class="secondary-btn" onclick="nextQuestion()">Tiếp →</button>
+                    </div>
+                </div>
+
+                <div class="stats-card">
+                    <h3 style="margin-bottom: 20px; color: #667eea;">📊 Thống Kê</h3>
+                    <div class="stats-item">
+                        <span>Câu đã trả lời:</span>
+                        <span class="stat-value" id="answeredCount">0</span>
+                    </div>
+                    <div class="stats-item">
+                        <span>Câu đúng:</span>
+                        <span class="stat-value" id="correctCount">0</span>
+                    </div>
+                    <div class="stats-item">
+                        <span>Câu sai:</span>
+                        <span class="stat-value" id="incorrectCount">0</span>
+                    </div>
+                    <div class="stats-item">
+                        <span>Tỉ lệ đúng:</span>
+                        <span class="stat-value" id="percentCount">0%</span>
+                    </div>
+                    <div style="margin-top: 20px;">
+                        <strong>Tiến độ:</strong>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill" style="width: 0%">0%</div>
+                        </div>
+                    </div>
+                    <button onclick="finishQuiz()" style="margin-top: 20px; width: 100%;">Hoàn Thành</button>
+                </div>
+            </div>
+
+            <!-- Flashcard Mode -->
+            <div id="flashcardMode">
+                <div style="margin-bottom: 20px;">
+                    <p style="color: white; font-size: 1.2em; text-align: center;">
+                        Flashcard <span id="flashcardCounter">1</span> / <span id="flashcardTotal">49</span>
+                    </p>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-content" id="flashcardContent">Click để xem</div>
+                </div>
+                <div class="button-group"
+                    style="margin-top: 30px; background: white; padding: 20px; border-radius: 15px;">
+                    <button class="secondary-btn" onclick="previousFlashcard()">← Trước</button>
+                    <button onclick="nextFlashcard()">Tiếp →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results -->
+        <div id="resultsMode">
+            <div class="results-container">
+                <h2>🎉 Hoàn Thành!</h2>
+                <div class="score-display" id="finalScore">0/0</div>
+                <div class="result-message" id="resultMessage"></div>
+                <button onclick="resetQuiz()" style="width: 100%; margin-bottom: 10px;">Làm Lại</button>
+                <button class="secondary-btn" onclick="backToChapter()" style="width: 100%;">Quay Lại Chọn
+                    Chương</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            // Chương 1: Hệ Điều Hành Cơ Bản (0-7)
+            {
+                question: "Câu 1: Which of the following is not a function of an operating system?",
+                options: [
+                    "A. Resource Management",
+                    "B. Process Management",
+                    "C. Memory Management",
+                    "D. Transistors Management"
+                ],
+                correct: 3,
+                answer: "D. Transistors Management"
+            },
+            {
+                question: "Câu 2: In what scenario would a microkernel-based operating system structure be advantageous?",
+                options: [
+                    "A. When direct hardware access is necessary for user applications",
+                    "B. When isolation between user and kernel space is crucial",
+                    "C. When a layered approach complicates system performance",
+                    "D. When centralized system control is required"
+                ],
+                correct: 1,
+                answer: "B. When isolation between user and kernel space is crucial"
+            },
+            {
+                question: "Câu 3: In Processors, general registers hold variables. What special registers are visible to programmer?",
+                options: [
+                    "A. MAR (Memory address register)",
+                    "B. Program counter",
+                    "C. Stack pointer",
+                    "D. PSW (Program Status Word)"
+                ],
+                correct: 2,
+                answer: "C. Stack pointer (and Program counter, PSW)"
+            },
+            {
+                question: "Câu 4: Which part of the OS is responsible for CPU scheduling?",
+                options: [
+                    "A. CPU Scheduler",
+                    "B. Disk Scheduler",
+                    "C. Memory Manager",
+                    "D. File System"
+                ],
+                correct: 0,
+                answer: "A. CPU Scheduler"
+            },
+            {
+                question: "Câu 5: The software that talks to a controller, giving commands and accepting responses, is called ______.",
+                options: [
+                    "A. device driver",
+                    "B. DMA",
+                    "C. device interface",
+                    "D. interrupt"
+                ],
+                correct: 0,
+                answer: "A. device driver"
+            },
+            {
+                question: "Câu 6: Which statement is false about operating systems?",
+                options: [
+                    "A. Operating System is a type of system software",
+                    "B. Operating System is a type of application",
+                    "C. The Operating System as an Extended Machine",
+                    "D. The Operating System as a Resource Manager"
+                ],
+                correct: 1,
+                answer: "B. Operating System is a type of application"
+            },
+            {
+                question: "Câu 7: Which group of system calls would be essential for process handling and termination?",
+                options: [
+                    "A. Process creation and termination",
+                    "B. File reading and writing",
+                    "C. Directory management",
+                    "D. Miscellaneous system calls"
+                ],
+                correct: 0,
+                answer: "A. Process creation and termination"
+            },
+
+            // Chương 2: Quản Lý Tiến Trình (7-19)
+            {
+                question: "Câu 8: Compare threads in user space vs kernel. What's an advantage of user space threads?",
+                options: [
+                    "A. Faster context switching",
+                    "B. Direct hardware access",
+                    "C. Better synchronization",
+                    "D. More efficient I/O handling"
+                ],
+                correct: 0,
+                answer: "A. Faster context switching"
+            },
+            {
+                question: "Câu 9: Which algorithm operates in preemptive scheme only in batch systems?",
+                options: [
+                    "A. First Come First Served",
+                    "B. Shortest Job First",
+                    "C. Round Robin",
+                    "D. Priority"
+                ],
+                correct: 2,
+                answer: "C. Round Robin"
+            },
+            {
+                question: "Câu 10: What is Interprocess communication?",
+                options: [
+                    "A. Allows processes to communicate in the same address space only",
+                    "B. Allows processes to communicate and synchronize their actions",
+                    "C. Allows only synchronization without communication",
+                    "D. Allows communication without synchronizing"
+                ],
+                correct: 1,
+                answer: "B. Allows processes to communicate and synchronize their actions"
+            },
+            {
+                question: "Câu 11: What triggers a transition from 'Blocked' to 'Ready' state?",
+                options: [
+                    "A. Completion of an I/O operation",
+                    "B. Scheduler decision",
+                    "C. Process initialization",
+                    "D. Memory allocation"
+                ],
+                correct: 0,
+                answer: "A. Completion of an I/O operation"
+            },
+            {
+                question: "Câu 12: In context switching, what is saved and restored?",
+                options: [
+                    "A. Only register contents",
+                    "B. Process state including PC, registers, and memory tables",
+                    "C. Only memory contents",
+                    "D. Only program counter"
+                ],
+                correct: 1,
+                answer: "B. Process state including PC, registers, and memory tables"
+            },
+            {
+                question: "Câu 13: What is a critical section in concurrent programming?",
+                options: [
+                    "A. A section where only one process can execute at a time",
+                    "B. A section of maximum priority code",
+                    "C. A section that allocates memory",
+                    "D. A section for I/O operations"
+                ],
+                correct: 0,
+                answer: "A. A section where only one process can execute at a time"
+            },
+            {
+                question: "Câu 14: What does a mutex lock protect?",
+                options: [
+                    "A. Against infinite loops",
+                    "B. Against memory overflow",
+                    "C. Against concurrent access to shared resources",
+                    "D. Against deadlocks only"
+                ],
+                correct: 2,
+                answer: "C. Against concurrent access to shared resources"
+            },
+            {
+                question: "Câu 15: What is the main purpose of a semaphore?",
+                options: [
+                    "A. Memory allocation",
+                    "B. Process synchronization",
+                    "C. CPU scheduling",
+                    "D. File management"
+                ],
+                correct: 1,
+                answer: "B. Process synchronization"
+            },
+            {
+                question: "Câu 16: Which is NOT a necessary condition for deadlock?",
+                options: [
+                    "A. Mutual exclusion",
+                    "B. Hold and wait",
+                    "C. Preemption",
+                    "D. Circular wait"
+                ],
+                correct: 2,
+                answer: "C. Preemption (No preemption is required)"
+            },
+            {
+                question: "Câu 17: What is process scheduling in batch systems primarily based on?",
+                options: [
+                    "A. Priority only",
+                    "B. Job arrival time and resources",
+                    "C. Random selection",
+                    "D. User preference"
+                ],
+                correct: 1,
+                answer: "B. Job arrival time and resources"
+            },
+            {
+                question: "Câu 18: What does the Banker's algorithm prevent?",
+                options: [
+                    "A. Process starvation",
+                    "B. Deadlocks",
+                    "C. Memory leaks",
+                    "D. Page faults"
+                ],
+                correct: 1,
+                answer: "B. Deadlocks"
+            },
+            {
+                question: "Câu 19: In the Dining Philosophers problem, what do philosophers represent?",
+                options: [
+                    "A. Real philosophers",
+                    "B. Concurrent processes competing for resources",
+                    "C. Philosophy concepts",
+                    "D. Computer viruses"
+                ],
+                correct: 1,
+                answer: "B. Concurrent processes competing for resources"
+            },
+
+            // Chương 3: Quản Lý Bộ Nhớ (19-34)
+            {
+                question: "Câu 20: Which memory management technique divides memory into fixed-sized partitions?",
+                options: [
+                    "A. Paging",
+                    "B. Segmentation",
+                    "C. Contiguous Allocation",
+                    "D. Virtual Memory"
+                ],
+                correct: 0,
+                answer: "A. Paging"
+            },
+            {
+                question: "Câu 21: What is fragmentation in file-system implementation?",
+                options: [
+                    "A. Directory structure management",
+                    "B. Memory allocation",
+                    "C. Splitting of files into non-contiguous blocks",
+                    "D. File arrangement on storage"
+                ],
+                correct: 2,
+                answer: "C. Splitting of files into non-contiguous blocks"
+            },
+            {
+                question: "Câu 22: Which memory allocation algorithm places a process in the largest available block?",
+                options: [
+                    "A. First-fit",
+                    "B. Best-fit",
+                    "C. Worst-fit",
+                    "D. Next-fit"
+                ],
+                correct: 2,
+                answer: "C. Worst-fit"
+            },
+            {
+                question: "Câu 23: What is the primary disadvantage of fixed-size page tables?",
+                options: [
+                    "A. Limits number of pages",
+                    "B. Excessive memory consumption",
+                    "C. Complex replacement",
+                    "D. Inefficient allocation"
+                ],
+                correct: 1,
+                answer: "B. Excessive memory consumption"
+            },
+            {
+                question: "Câu 24: What does the present/absent bit in a page table entry indicate?",
+                options: [
+                    "A. Page protection",
+                    "B. Whether page is in main memory",
+                    "C. Page access type",
+                    "D. Page modification status"
+                ],
+                correct: 1,
+                answer: "B. Whether page is in main memory"
+            },
+            {
+                question: "Câu 25: What is the protection bit in a page table entry used for?",
+                options: [
+                    "A. Indicating access types permitted",
+                    "B. Checking page presence",
+                    "C. Modifying pages",
+                    "D. Caching control"
+                ],
+                correct: 0,
+                answer: "A. Indicating access types permitted"
+            },
+            {
+                question: "Câu 26: What advantage does segmentation have over paging?",
+                options: [
+                    "A. Eliminates all fragmentation",
+                    "B. Logical segmentation benefits",
+                    "C. Faster memory access",
+                    "D. Simpler hardware"
+                ],
+                correct: 1,
+                answer: "B. Logical segmentation benefits"
+            },
+            {
+                question: "Câu 27: What is compaction in memory management?",
+                options: [
+                    "A. Removing unused programs",
+                    "B. Combining free blocks into larger blocks",
+                    "C. Allocating memory",
+                    "D. Protecting memory"
+                ],
+                correct: 1,
+                answer: "B. Combining free blocks into larger blocks"
+            },
+            {
+                question: "Câu 28: Which is an advantage of demand paging?",
+                options: [
+                    "A. Eliminates page faults",
+                    "B. Allows efficient use of memory",
+                    "C. Faster CPU execution",
+                    "D. Simpler OS design"
+                ],
+                correct: 1,
+                answer: "B. Allows efficient use of memory"
+            },
+            {
+                question: "Câu 29: What causes internal fragmentation in paging?",
+                options: [
+                    "A. Process reallocation",
+                    "B. Unused space in last page of process",
+                    "C. Free blocks between processes",
+                    "D. Page table overflow"
+                ],
+                correct: 1,
+                answer: "B. Unused space in last page of process"
+            },
+            {
+                question: "Câu 30: What causes external fragmentation in contiguous allocation?",
+                options: [
+                    "A. Process creation",
+                    "B. Free blocks scattered between processes",
+                    "C. Memory overflow",
+                    "D. Cache misses"
+                ],
+                correct: 1,
+                answer: "B. Free blocks scattered between processes"
+            },
+            {
+                question: "Câu 31: How does double paging help address translation?",
+                options: [
+                    "A. Reduces page table size",
+                    "B. Speeds up translation",
+                    "C. Eliminates page faults",
+                    "D. Improves security"
+                ],
+                correct: 0,
+                answer: "A. Reduces page table size"
+            },
+            {
+                question: "Câu 32: What is the main purpose of a TLB (Translation Lookaside Buffer)?",
+                options: [
+                    "A. Store page tables",
+                    "B. Cache frequently used page translations",
+                    "C. Prevent page faults",
+                    "D. Manage memory allocation"
+                ],
+                correct: 1,
+                answer: "B. Cache frequently used page translations"
+            },
+            {
+                question: "Câu 33: In memory allocation, what does 'hole' mean?",
+                options: [
+                    "A. A process",
+                    "B. A contiguous block of available memory",
+                    "C. A page table entry",
+                    "D. A protected memory region"
+                ],
+                correct: 1,
+                answer: "B. A contiguous block of available memory"
+            },
+            {
+                question: "Câu 34: What is working set in memory management?",
+                options: [
+                    "A. Total memory used",
+                    "B. Set of pages used by a process in a time window",
+                    "C. Free memory blocks",
+                    "D. Swapped pages"
+                ],
+                correct: 1,
+                answer: "B. Set of pages used by a process in a time window"
+            },
+
+            // Chương 4: Bộ Nhớ Ảo & Phân Trang (34-42)
+            {
+                question: "Câu 35: What technique is NOT used in Virtual Memory implementation?",
+                options: [
+                    "A. Paging",
+                    "B. Segmentation",
+                    "C. Partition",
+                    "D. Mapping"
+                ],
+                correct: 2,
+                answer: "C. Partition"
+            },
+            {
+                question: "Câu 36: What does virtual memory allow in operating systems?",
+                options: [
+                    "A. Store temp files only",
+                    "B. Larger address space than physical memory",
+                    "C. Faster I/O operations",
+                    "D. Multiple display management"
+                ],
+                correct: 1,
+                answer: "B. Larger address space than physical memory"
+            },
+            {
+                question: "Câu 37: With optimal page replacement and 4 frames, reference: 7,0,1,2,0,3,0. How many page faults?",
+                options: [
+                    "A. 5",
+                    "B. 6",
+                    "C. 4",
+                    "D. 7"
+                ],
+                correct: 0,
+                answer: "A. 5"
+            },
+            {
+                question: "Câu 38: Which algorithm exhibits Belady's anomaly?",
+                options: [
+                    "A. LRU",
+                    "B. Optimal",
+                    "C. FIFO",
+                    "D. NRU"
+                ],
+                correct: 2,
+                answer: "C. FIFO (Belady's anomaly)"
+            },
+            {
+                question: "Câu 39: What is Belady's anomaly?",
+                options: [
+                    "A. Page fault rate decreases with more frames",
+                    "B. Page fault rate increases with more frames",
+                    "C. Cache misses increase",
+                    "D. Memory leak issue"
+                ],
+                correct: 1,
+                answer: "B. Page fault rate increases with more frames"
+            },
+            {
+                question: "Câu 40: Which page replacement strategy requires future page references?",
+                options: [
+                    "A. FIFO",
+                    "B. LRU",
+                    "C. Optimal",
+                    "D. NRU"
+                ],
+                correct: 2,
+                answer: "C. Optimal"
+            },
+            {
+                question: "Câu 41: What does the modified bit in a page table entry track?",
+                options: [
+                    "A. Page access type",
+                    "B. Whether page has been modified",
+                    "C. Page priority",
+                    "D. Access frequency"
+                ],
+                correct: 1,
+                answer: "B. Whether page has been modified"
+            },
+            {
+                question: "Câu 42: What is the purpose of caching in memory-mapped I/O?",
+                options: [
+                    "A. Store more data",
+                    "B. Prevent infinite wait loops",
+                    "C. Improve write speed",
+                    "D. Reduce CPU usage"
+                ],
+                correct: 1,
+                answer: "B. Prevent infinite wait loops"
+            },
+
+            // Chương 5: Hệ Thống Tệp (42-49)
+            {
+                question: "Câu 43: What two methods are used to specify where to start reading in file access?",
+                options: [
+                    "A. Write and Read",
+                    "B. Read and Seek",
+                    "C. Open and Close",
+                    "D. Create and Delete"
+                ],
+                correct: 1,
+                answer: "B. Read and Seek"
+            },
+            {
+                question: "Câu 44: How many letters do all current operating systems allow as legal file names?",
+                options: [
+                    "A. One to eight",
+                    "B. One to ten",
+                    "C. Zero to eight",
+                    "D. One to nine"
+                ],
+                correct: 0,
+                answer: "A. One to eight (traditional 8.3 naming)"
+            },
+            {
+                question: "Câu 45: What mechanism prevents excessive disk space usage in multiuser OS?",
+                options: [
+                    "A. Disk Quota",
+                    "B. Allocation Limit",
+                    "C. Access Control",
+                    "D. File Limit"
+                ],
+                correct: 0,
+                answer: "A. Disk Quota"
+            },
+            {
+                question: "Câu 46: When a directory is read, it should be closed using ______.",
+                options: [
+                    "A. close()",
+                    "B. closedir()",
+                    "C. delete()",
+                    "D. opendir()"
+                ],
+                correct: 1,
+                answer: "B. closedir()"
+            },
+            {
+                question: "Câu 47: What does Sector 0 of a disk contain?",
+                options: [
+                    "A. File Table (FAT)",
+                    "B. NTFS Master Record",
+                    "C. MBR (Master Boot Record)",
+                    "D. DMA Buffer"
+                ],
+                correct: 2,
+                answer: "C. MBR (Master Boot Record)"
+            },
+            {
+                question: "Câu 48: Which file access method optimizes access to large files?",
+                options: [
+                    "A. Sequential access",
+                    "B. Direct access",
+                    "C. Indexed access",
+                    "D. Random access"
+                ],
+                correct: 2,
+                answer: "C. Indexed access"
+            },
+            {
+                question: "Câu 49: What is the primary purpose of the /etc directory in Linux?",
+                options: [
+                    "A. Store temporary files",
+                    "B. System configuration files and scripts",
+                    "C. User home directories",
+                    "D. System boot files"
+                ],
+                correct: 1,
+                answer: "B. System configuration files and scripts"
+            }
+        ];
+
+        let currentQuestion = 0;
+        let currentMode = 'quiz';
+        let shuffled = false;
+        let answeredQuestions = {};
+        let correctAnswers = 0;
+        let incorrectAnswers = 0;
+        let currentChapter = 0;
+        let currentChapterQuestions = [];
+
+        const chapters = [
+            { name: "Chương 1: Hệ Điều Hành Cơ Bản", start: 0, end: 7 },
+            { name: "Chương 2: Quản Lý Tiến Trình", start: 7, end: 19 },
+            { name: "Chương 3: Quản Lý Bộ Nhớ", start: 19, end: 34 },
+            { name: "Chương 4: Bộ Nhớ Ảo & Phân Trang", start: 34, end: 42 },
+            { name: "Chương 5: Hệ Thống Tệp", start: 42, end: 49 },
+            { name: "Chương 6: I/O & Thiết Bị", start: 49, end: 58 },
+            { name: "Chương 7: Deadlock", start: 58, end: 70 }
+        ];
+
+        function selectChapter(chapterNum) {
+            currentChapter = chapterNum;
+            const chapter = chapters[chapterNum - 1];
+            currentChapterQuestions = quizData.slice(chapter.start, Math.min(chapter.end, quizData.length));
+            resetState();
+
+            document.getElementById('chapterSelect').style.display = 'none';
+            document.getElementById('quizContainer').style.display = 'block';
+            document.getElementById('chapterTitle').textContent = chapter.name;
+            document.getElementById('quizMode').style.display = 'grid';
+
+            loadQuestion();
+        }
+
+        function startAllChapters() {
+            currentChapter = 0;
+            currentChapterQuestions = quizData;
+            resetState();
+
+            document.getElementById('chapterSelect').style.display = 'none';
+            document.getElementById('quizContainer').style.display = 'block';
+            document.getElementById('chapterTitle').textContent = 'Ôn Luyện Toàn Bộ (49 Câu)';
+            document.getElementById('quizMode').style.display = 'grid';
+
+            loadQuestion();
+        }
+
+        function backToChapter() {
+            document.getElementById('chapterSelect').style.display = 'block';
+            document.getElementById('quizContainer').style.display = 'none';
+            document.getElementById('resultsMode').style.display = 'none';
+        }
+
+        function resetState() {
+            currentQuestion = 0;
+            answeredQuestions = {};
+            correctAnswers = 0;
+            incorrectAnswers = 0;
+            shuffled = false;
+        }
+
+        function setMode(mode) {
+            currentMode = mode;
+            document.querySelectorAll('.mode-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            if (mode === 'quiz') {
+                document.getElementById('quizMode').style.display = 'grid';
+                document.getElementById('flashcardMode').style.display = 'none';
+                loadQuestion();
+            } else if (mode === 'flashcard') {
+                document.getElementById('quizMode').style.display = 'none';
+                document.getElementById('flashcardMode').style.display = 'block';
+                loadFlashcard();
+            }
+        }
+
+        function loadQuestion() {
+            if (!currentChapterQuestions.length) return;
+            const question = currentChapterQuestions[currentQuestion];
+            document.getElementById('questionCounter').textContent = `Câu ${currentQuestion + 1}/${currentChapterQuestions.length}`;
+            document.getElementById('questionText').textContent = question.question;
+            document.getElementById('answerDisplay').classList.remove('show');
+
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+
+            question.options.forEach((option, index) => {
+                const div = document.createElement('div');
+                div.className = 'option';
+                div.textContent = option;
+                div.onclick = () => selectOption(index);
+                optionsContainer.appendChild(div);
+            });
+
+            updateStats();
+        }
+
+        function selectOption(index) {
+            const question = currentChapterQuestions[currentQuestion];
+            const options = document.querySelectorAll('.option');
+
+            if (answeredQuestions[currentQuestion] === undefined) {
+                if (index === question.correct) {
+                    correctAnswers++;
+                    options[index].classList.add('correct');
+                } else {
+                    incorrectAnswers++;
+                    options[index].classList.add('incorrect');
+                    options[question.correct].classList.add('correct');
+                }
+                answeredQuestions[currentQuestion] = index;
+            }
+
+            showAnswer();
+            updateStats();
+        }
+
+        function showAnswer() {
+            document.getElementById('answerDisplay').classList.add('show');
+            document.getElementById('answerText').textContent = currentChapterQuestions[currentQuestion].answer;
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < currentChapterQuestions.length - 1) {
+                currentQuestion++;
+                loadQuestion();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                loadQuestion();
+            }
+        }
+
+        function goToQuestion() {
+            const num = parseInt(document.getElementById('questionNum').value) - 1;
+            if (num >= 0 && num < currentChapterQuestions.length) {
+                currentQuestion = num;
+                loadQuestion();
+            }
+        }
+
+        function shuffleQuestions() {
+            if (!shuffled) {
+                const indices = Array.from({ length: currentChapterQuestions.length }, (_, i) => i);
+                indices.sort(() => Math.random() - 0.5);
+                const temp = [...currentChapterQuestions];
+                indices.forEach((idx, i) => {
+                    currentChapterQuestions[i] = temp[idx];
+                });
+                shuffled = true;
+                resetState();
+                loadQuestion();
+            }
+        }
+
+        function resetQuiz() {
+            resetState();
+            setMode('quiz');
+        }
+
+        function updateStats() {
+            const total = Object.keys(answeredQuestions).length;
+            document.getElementById('answeredCount').textContent = total;
+            document.getElementById('correctCount').textContent = correctAnswers;
+            document.getElementById('incorrectCount').textContent = incorrectAnswers;
+
+            const percent = total > 0 ? Math.round((correctAnswers / total) * 100) : 0;
+            document.getElementById('percentCount').textContent = percent + '%';
+
+            const progress = Math.round((total / currentChapterQuestions.length) * 100);
+            const progressFill = document.getElementById('progressFill');
+            progressFill.style.width = progress + '%';
+            progressFill.textContent = progress + '%';
+        }
+
+        function finishQuiz() {
+            document.getElementById('quizMode').style.display = 'none';
+            document.getElementById('flashcardMode').style.display = 'none';
+            document.getElementById('resultsMode').style.display = 'block';
+
+            const total = Object.keys(answeredQuestions).length;
+            document.getElementById('finalScore').textContent = `${correctAnswers}/${total}`;
+
+            const percent = total > 0 ? Math.round((correctAnswers / total) * 100) : 0;
+            let message = '';
+            if (percent === 100) {
+                message = '🌟 Tuyệt vời! Bạn đã trả lời chính xác tất cả các câu hỏi!';
+            } else if (percent >= 80) {
+                message = '👏 Rất tốt! Bạn nắm vững kiến thức!';
+            } else if (percent >= 60) {
+                message = '✓ Tốt! Bạn cần ôn tập thêm một chút.';
+            } else {
+                message = '💪 Tiếp tục cố gắng! Bạn cần ôn tập thêm nhiều hơn.';
+            }
+
+            document.getElementById('resultMessage').textContent = message;
+        }
+
+        function loadFlashcard() {
+            if (!currentChapterQuestions.length) return;
+            document.getElementById('flashcardCounter').textContent = currentQuestion + 1;
+            document.getElementById('flashcardTotal').textContent = currentChapterQuestions.length;
+            document.getElementById('flashcardContent').textContent = currentChapterQuestions[currentQuestion].question;
+            document.querySelector('.flashcard').classList.remove('flipped');
+        }
+
+        function flipCard(card) {
+            if (card.classList.contains('flipped')) {
+                card.classList.remove('flipped');
+                document.getElementById('flashcardContent').textContent = currentChapterQuestions[currentQuestion].question;
+            } else {
+                card.classList.add('flipped');
+                document.getElementById('flashcardContent').textContent = currentChapterQuestions[currentQuestion].answer;
+            }
+        }
+
+        function nextFlashcard() {
+            if (currentQuestion < currentChapterQuestions.length - 1) {
+                currentQuestion++;
+                loadFlashcard();
+            }
+        }
+
+        function previousFlashcard() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                loadFlashcard();
+            }
+        }
+    </script>
+</body>
+
+</html>
